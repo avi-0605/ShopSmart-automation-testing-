@@ -1,0 +1,92 @@
+Warning: The allowCypressEnv configuration option is enabled. This allows any browser code to read values from Cypress.env(). This is insecure and will be removed in a future major version.
+
+1. Replace Cypress.env() calls with cy.env() (for sensitive values) or Cypress.expose() (for public configuration)
+2. Set allowCypressEnv: false in your Cypress configuration to disable Cypress.env()
+
+Learn more: https://on.cypress.io/cypress-env-migration
+
+
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        15.21.2                                                                        │
+  │ Browser:        Electron 138 (headless)                                                        │
+  │ Node Version:   v25.9.0 (/Users/aavani/.nvm/versions/node/v25.9.0/bin/node)                    │
+  │ Specs:          1 found (_flow_probe.cy.js)                                                    │
+  │ Searched:       cypress/e2e/_flow_probe.cy.js                                                  │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  _flow_probe.cy.js                                                               (1 of 1)
+
+
+  Flow probe - ShopSmart
+    1) BUG-003 impact: loading again after the error skips members 1-24
+    ✓ Control: sorting and Load more work (8942ms)
+    ✓ Control: category filter and reset work (5330ms)
+    ✓ Control: invalid login stays on the page with an error (4510ms)
+    ✓ Control: valid login, profile and logout work (5663ms)
+    ✓ Control: product details quantity and cart totals work (1762ms)
+    2) Control: checkout validation and order placement work
+
+
+  5 passing (1m)
+  2 failing
+
+  1) Flow probe - ShopSmart
+       BUG-003 impact: loading again after the error skips members 1-24:
+     AssertionError: Timed out retrying after 20000ms: Expected to find element: `.user-card`, but never found it.
+      at Context.eval (webpack://shopsmart-cypress/./cypress/e2e/_flow_probe.cy.js:22:45)
+
+  2) Flow probe - ShopSmart
+       Control: checkout validation and order placement work:
+     AssertionError: Timed out retrying after 15000ms: expected '<dd#order-number>' to match /^SS-\d{8}$/
+      at Context.eval (webpack://shopsmart-cypress/./cypress/e2e/_flow_probe.cy.js:127:28)
+
+
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        7                                                                                │
+  │ Passing:      5                                                                                │
+  │ Failing:      2                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  4                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     1 minute, 25 seconds                                                             │
+  │ Spec Ran:     _flow_probe.cy.js                                                                │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /Users/aavani/Desktop/external assignment /stlc project/cypress/cypress/screensh    (2560x1440)
+     ots/_flow_probe.cy.js/Flow probe - ShopSmart -- BUG-003 impact loading again aft               
+     er the error skips members 1-24 (failed).png                                                   
+  -  /Users/aavani/Desktop/external assignment /stlc project/cypress/cypress/screensh    (2560x8676)
+     ots/_flow_probe.cy.js/Control-sorting-load-more.png                                            
+  -  /Users/aavani/Desktop/external assignment /stlc project/cypress/cypress/screensh    (2560x2520)
+     ots/_flow_probe.cy.js/Control-invalid-login.png                                                
+  -  /Users/aavani/Desktop/external assignment /stlc project/cypress/cypress/screensh    (2560x1440)
+     ots/_flow_probe.cy.js/Flow probe - ShopSmart -- Control checkout validation and                
+     order placement work (failed).png                                                              
+
+
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✖  _flow_probe.cy.js                        01:25        7        5        2        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✖  1 of 1 failed (100%)                     01:25        7        5        2        -        -  
+

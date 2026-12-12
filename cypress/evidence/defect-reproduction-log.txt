@@ -1,0 +1,78 @@
+Warning: The allowCypressEnv configuration option is enabled. This allows any browser code to read values from Cypress.env(). This is insecure and will be removed in a future major version.
+
+1. Replace Cypress.env() calls with cy.env() (for sensitive values) or Cypress.expose() (for public configuration)
+2. Set allowCypressEnv: false in your Cypress configuration to disable Cypress.env()
+
+Learn more: https://on.cypress.io/cypress-env-migration
+
+
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        15.21.2                                                                        │
+  │ Browser:        Electron 138 (headless)                                                        │
+  │ Node Version:   v25.9.0 (/Users/aavani/.nvm/versions/node/v25.9.0/bin/node)                    │
+  │ Specs:          1 found (_repro.cy.js)                                                         │
+  │ Searched:       cypress/e2e/_repro.cy.js                                                       │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  _repro.cy.js                                                                    (1 of 1)
+
+
+  ShopSmart defect evidence
+    ✓ BUG-001: out-of-stock product can be added and its quantity increased (5298ms)
+    ✓ BUG-002: failed Load more clears the list and recovery starts at member 25 (13109ms)
+    ✓ BUG-003: old result count stays visible while a new search loads (11303ms)
+    ✓ BUG-004: category API failure leaves no active chip and a wrong toast (4013ms)
+
+
+  4 passing (34s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      4                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  6                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     33 seconds                                                                       │
+  │ Spec Ran:     _repro.cy.js                                                                     │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /Users/aavani/Desktop/external assignment /stlc project/cypress/cypress/screensh    (2560x3208)
+     ots/_repro.cy.js/BUG-001a-out-of-stock-added.png                                               
+  -  /Users/aavani/Desktop/external assignment /stlc project/cypress/cypress/screensh     (1464x318)
+     ots/_repro.cy.js/BUG-001b-quantity-above-stock.png                                             
+  -  /Users/aavani/Desktop/external assignment /stlc project/cypress/cypress/screensh    (2560x2370)
+     ots/_repro.cy.js/BUG-002a-list-cleared.png                                                     
+  -  /Users/aavani/Desktop/external assignment /stlc project/cypress/cypress/screensh    (2560x5102)
+     ots/_repro.cy.js/BUG-002b-recovery-starts-at-25.png                                            
+  -  /Users/aavani/Desktop/external assignment /stlc project/cypress/cypress/screensh    (2560x4020)
+     ots/_repro.cy.js/BUG-003-stale-count-while-loading.png                                         
+  -  /Users/aavani/Desktop/external assignment /stlc project/cypress/cypress/screensh    (2560x5246)
+     ots/_repro.cy.js/BUG-004-no-active-chip.png                                                    
+
+
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  _repro.cy.js                             00:33        4        4        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✔  All specs passed!                        00:33        4        4        -        -        -  
+

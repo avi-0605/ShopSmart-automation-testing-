@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout · ShopSmart</title>
+  <meta name="description" content="ShopSmart demo checkout — review your order and place a simulated order. No real payment is taken." />
+  <meta name="theme-color" content="#f7f5f0" />
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/cart.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="checkout">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="ShopSmart home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-name">ShopSmart</span>
+      </a>
+
+      <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="products.html">Shop</a>
+        <div class="nav-drop" id="categories-dropdown">
+          <button class="nav-link" id="categories-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="categories-menu">
+            Categories
+            <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+          <div class="nav-drop-menu" id="categories-menu" role="menu">
+            <a class="nav-drop-item" role="menuitem" href="products.html">All Categories</a>
+          </div>
+        </div>
+        <a class="nav-link" href="users.html">Community</a>
+      </nav>
+
+      <form class="header-search" id="header-search-form" role="search" autocomplete="off">
+        <label class="visually-hidden" for="search-input">Search products</label>
+        <input class="header-search-input" id="search-input" data-testid="search-input" name="q" type="search" placeholder="Search products or brands…" autocomplete="off" />
+        <button class="search-clear" id="clear-search" data-testid="clear-search" type="button" aria-label="Clear search" hidden>
+          <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+        <button class="search-submit" id="search-button" data-testid="search-button" type="submit" aria-label="Search">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.4" /><path d="m20 20-4.2-4.2" /></svg>
+        </button>
+      </form>
+
+      <div class="header-actions">
+        <a class="header-action" id="account-link" href="login.html" aria-label="Sign in to your account">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6" /><path d="M4.5 20a7.5 7.5 0 0 1 15 0" /></svg>
+          <span class="header-action-text" id="account-label">Sign in</span>
+        </a>
+        <a class="header-action cart-action" id="cart-icon" data-testid="cart-icon" href="cart.html" aria-label="Shopping cart">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.1l2.3 10.1a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 1.9-1.5L21 8H6" /><circle cx="10" cy="19.5" r="1.3" /><circle cx="18" cy="19.5" r="1.3" /></svg>
+          <span class="cart-count" id="cart-count" data-testid="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav class="container mobile-nav" aria-label="Mobile navigation">
+        <a href="index.html">Home</a>
+        <a href="products.html">Shop all products</a>
+        <a href="products.html">Categories</a>
+        <a href="users.html">Community</a>
+        <a href="cart.html">Shopping cart</a>
+        <a href="login.html" id="mobile-account-link">Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="cart.html">Cart</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span aria-current="page">Checkout</span>
+        </nav>
+        <div class="page-head-row">
+          <div>
+            <h1>Checkout</h1>
+            <p class="page-subtitle">This is a demonstration checkout. No payment is taken and no real order is placed.</p>
+          </div>
+          <p class="results-count">Demo only</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="state-panel" id="checkout-empty" hidden>
+          <div class="state-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.1l2.3 10.1a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 1.9-1.5L21 8H6" /><circle cx="10" cy="19.5" r="1.3" /><circle cx="18" cy="19.5" r="1.3" /></svg>
+          </div>
+          <h2>Your cart is empty</h2>
+          <p>Add something to your cart before starting the demo checkout.</p>
+          <a class="btn btn-primary" href="products.html">Browse products</a>
+        </div>
+
+        <div class="checkout-layout" id="checkout-layout">
+          <form class="panel checkout-form" id="checkout-form" novalidate>
+            <div class="form-alert form-alert--error" id="checkout-error" data-testid="checkout-error" role="alert" hidden></div>
+
+            <h2>Contact information</h2>
+            <div class="form-grid">
+              <div class="form-field span-2">
+                <label for="checkout-fullname">Full name</label>
+                <input id="checkout-fullname" data-testid="checkout-fullname" name="fullName" type="text" autocomplete="name" placeholder="Emily Johnson" required />
+              </div>
+              <div class="form-field">
+                <label for="checkout-email">Email address</label>
+                <input id="checkout-email" data-testid="checkout-email" name="email" type="email" autocomplete="email" placeholder="emily@example.com" required />
+              </div>
+              <div class="form-field">
+                <label for="checkout-phone">Phone number</label>
+                <input id="checkout-phone" data-testid="checkout-phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 014 2026" required />
+              </div>
+            </div>
+
+            <h2>Shipping address</h2>
+            <div class="form-grid">
+              <div class="form-field span-2">
+                <label for="checkout-address">Street address</label>
+                <input id="checkout-address" data-testid="checkout-address" name="address" type="text" autocomplete="street-address" placeholder="626 Main Street" required />
+              </div>
+              <div class="form-field">
+                <label for="checkout-city">City</label>
+                <input id="checkout-city" data-testid="checkout-city" name="city" type="text" autocomplete="address-level2" placeholder="Phoenix" required />
+              </div>
+              <div class="form-field">
+                <label for="checkout-state">State / region</label>
+                <input id="checkout-state" data-testid="checkout-state" name="state" type="text" autocomplete="address-level1" placeholder="Mississippi" required />
+              </div>
+              <div class="form-field">
+                <label for="checkout-zip">ZIP / postal code</label>
+                <input id="checkout-zip" data-testid="checkout-zip" name="zip" type="text" autocomplete="postal-code" placeholder="29112" required />
+              </div>
+              <div class="form-field">
+                <label for="checkout-country">Country</label>
+                <select id="checkout-country" data-testid="checkout-country" name="country" autocomplete="country-name" required>
+                  <option value="United States">United States</option>
+                  <option value="Canada">Canada</option>
+                  <option value="United Kingdom">United Kingdom</option>
+                  <option value="India">India</option>
+                  <option value="Australia">Australia</option>
+                  <option value="Germany">Germany</option>
+                </select>
+              </div>
+            </div>
+
+            <h2>Delivery &amp; payment</h2>
+            <div class="payment-options">
+              <label class="payment-option">
+                <input type="radio" name="payment" value="cod" checked />
+                <span>
+                  <strong>Cash on delivery</strong>
+                  <span>Pay when your demo order arrives — no payment details needed.</span>
+                </span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="card" />
+                <span>
+                  <strong>Card on delivery (demo)</strong>
+                  <span>Simulated card payment. No card fields are collected and no money moves.</span>
+                </span>
+              </label>
+            </div>
+
+            <button class="btn btn-primary btn-lg btn-block" id="place-order" data-testid="place-order" type="submit">Place order</button>
+            <p class="form-note">Demo checkout only. No payments are processed and DummyJSON does not permanently store orders.</p>
+          </form>
+
+          <aside class="panel checkout-summary" aria-label="Order summary">
+            <h2>Order summary</h2>
+            <div class="checkout-items" id="checkout-items" data-testid="checkout-items"></div>
+            <dl class="summary-list">
+              <div>
+                <dt>Subtotal</dt>
+                <dd id="checkout-subtotal" data-testid="checkout-subtotal">$0.00</dd>
+              </div>
+              <div>
+                <dt>Shipping</dt>
+                <dd id="checkout-shipping" data-testid="checkout-shipping">$0.00</dd>
+              </div>
+              <div class="summary-total">
+                <dt>Total</dt>
+                <dd id="checkout-total" data-testid="checkout-total">$0.00</dd>
+              </div>
+            </dl>
+            <a class="btn btn-outline btn-block" href="cart.html">Edit cart</a>
+            <p class="checkout-note">Free delivery on orders over $50. This storefront is an educational STQA project.</p>
+          </aside>
+        </div>
+
+        <div class="order-success" id="order-success" data-testid="order-success" hidden>
+          <div class="order-success-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7" /></svg>
+          </div>
+          <h2>Order placed — thank you!</h2>
+          <p>Your demonstration order has been recorded in this browser. Nothing was charged and no real shipment will be sent.</p>
+
+          <dl class="order-receipt">
+            <div>
+              <dt>Order number</dt>
+              <dd id="order-number" data-testid="order-number">—</dd>
+            </div>
+            <div>
+              <dt>Name</dt>
+              <dd id="order-name">—</dd>
+            </div>
+            <div>
+              <dt>Confirmation for</dt>
+              <dd id="order-email" data-testid="order-email">—</dd>
+            </div>
+            <div>
+              <dt>Payment</dt>
+              <dd id="order-payment">—</dd>
+            </div>
+            <div>
+              <dt>Total</dt>
+              <dd id="order-total" data-testid="order-total">$0.00</dd>
+            </div>
+          </dl>
+
+          <p class="checkout-note" id="checkout-sync-note"></p>
+          <div>
+            <a class="btn btn-primary" href="products.html">Continue shopping</a>
+            <a class="btn btn-outline" href="profile.html">View profile</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand brand--inverse" href="index.html" aria-label="ShopSmart home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-name">ShopSmart</span>
+        </a>
+        <p class="footer-tagline">Everyday essentials and considered finds, curated for the way you live.</p>
+        <p class="footer-demo">Demo storefront · Product data from the DummyJSON API.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="products.html">All products</a></li>
+          <li><a href="products.html?sort=rating">Top rated</a></li>
+          <li><a href="products.html?sort=discount">Special offers</a></li>
+          <li><a href="products.html?sort=price-asc">Best value</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Account</h3>
+        <ul>
+          <li><a href="profile.html">My profile</a></li>
+          <li><a href="cart.html">Shopping cart</a></li>
+          <li><a href="checkout.html">Checkout</a></li>
+          <li><a href="login.html">Sign in</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Support</h3>
+        <ul class="footer-contact">
+          <li><a href="mailto:hello@shopsmart.demo">hello@shopsmart.demo</a></li>
+          <li><a href="tel:+15550142026">+1 (555) 014-2026</a></li>
+        </ul>
+        <p class="footer-note">Mon–Fri, 9am – 6pm<br />Free returns within 30 days</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="footer-year">2026</span> ShopSmart. Educational project.</p>
+      <p>STQA Project · Step 1 · Front-end only</p>
+    </div>
+  </footer>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

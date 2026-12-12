@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your cart · ShopSmart</title>
+  <meta name="description" content="Review your ShopSmart cart, update quantities and continue to the demo checkout." />
+  <meta name="theme-color" content="#f7f5f0" />
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/cart.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="cart">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="ShopSmart home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-name">ShopSmart</span>
+      </a>
+
+      <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="products.html">Shop</a>
+        <div class="nav-drop" id="categories-dropdown">
+          <button class="nav-link" id="categories-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="categories-menu">
+            Categories
+            <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+          <div class="nav-drop-menu" id="categories-menu" role="menu">
+            <a class="nav-drop-item" role="menuitem" href="products.html">All Categories</a>
+          </div>
+        </div>
+        <a class="nav-link" href="users.html">Community</a>
+      </nav>
+
+      <form class="header-search" id="header-search-form" role="search" autocomplete="off">
+        <label class="visually-hidden" for="search-input">Search products</label>
+        <input class="header-search-input" id="search-input" data-testid="search-input" name="q" type="search" placeholder="Search products or brands…" autocomplete="off" />
+        <button class="search-clear" id="clear-search" data-testid="clear-search" type="button" aria-label="Clear search" hidden>
+          <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+        <button class="search-submit" id="search-button" data-testid="search-button" type="submit" aria-label="Search">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.4" /><path d="m20 20-4.2-4.2" /></svg>
+        </button>
+      </form>
+
+      <div class="header-actions">
+        <a class="header-action" id="account-link" href="login.html" aria-label="Sign in to your account">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6" /><path d="M4.5 20a7.5 7.5 0 0 1 15 0" /></svg>
+          <span class="header-action-text" id="account-label">Sign in</span>
+        </a>
+        <a class="header-action cart-action" id="cart-icon" data-testid="cart-icon" href="cart.html" aria-label="Shopping cart">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.1l2.3 10.1a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 1.9-1.5L21 8H6" /><circle cx="10" cy="19.5" r="1.3" /><circle cx="18" cy="19.5" r="1.3" /></svg>
+          <span class="cart-count" id="cart-count" data-testid="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav class="container mobile-nav" aria-label="Mobile navigation">
+        <a href="index.html">Home</a>
+        <a href="products.html">Shop all products</a>
+        <a href="products.html">Categories</a>
+        <a href="users.html">Community</a>
+        <a href="cart.html">Shopping cart</a>
+        <a href="login.html" id="mobile-account-link">Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span aria-current="page">Cart</span>
+        </nav>
+        <div class="page-head-row">
+          <div>
+            <h1>Your shopping cart</h1>
+            <p class="page-subtitle">Review your items, adjust quantities and continue to the demo checkout. Your cart is saved in this browser.</p>
+          </div>
+          <p class="results-count">LocalStorage-powered</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="cart-empty state-panel" id="cart-empty" hidden>
+          <div class="state-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.1l2.3 10.1a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 1.9-1.5L21 8H6" /><circle cx="10" cy="19.5" r="1.3" /><circle cx="18" cy="19.5" r="1.3" /></svg>
+          </div>
+          <h2>Your cart is empty</h2>
+          <p>Nothing here yet. Explore the catalogue and find something you love — it will be waiting for you on your next visit.</p>
+          <a class="btn btn-primary" id="continue-shopping" href="products.html">Continue shopping</a>
+        </div>
+
+        <div class="cart-layout" id="cart-layout">
+          <div class="cart-main">
+            <div class="cart-list-head">
+              <p id="cart-items-count-label">0 items in your cart</p>
+              <button class="link-btn" id="clear-cart" data-testid="clear-cart" type="button">Clear cart</button>
+            </div>
+            <div id="cart-items" data-testid="cart-items"></div>
+          </div>
+
+          <aside class="cart-summary" id="cart-summary" aria-label="Order summary">
+            <h2>Order summary</h2>
+            <dl class="summary-list">
+              <div>
+                <dt>Items</dt>
+                <dd id="cart-items-count" data-testid="cart-items-count">0 items</dd>
+              </div>
+              <div>
+                <dt>Subtotal</dt>
+                <dd id="cart-subtotal" data-testid="cart-subtotal">$0.00</dd>
+              </div>
+              <div>
+                <dt>Estimated shipping</dt>
+                <dd id="cart-shipping" data-testid="cart-shipping">—</dd>
+              </div>
+              <div class="summary-total">
+                <dt>Total</dt>
+                <dd id="cart-total" data-testid="cart-total">$0.00</dd>
+              </div>
+            </dl>
+
+            <div class="shipping-progress">
+              <div class="progress" role="presentation"><span id="shipping-progress-bar" style="width: 0%"></span></div>
+              <p id="shipping-progress-text">Free delivery on orders over $50.</p>
+            </div>
+
+            <div class="cart-actions">
+              <a class="btn btn-primary" id="checkout-button" data-testid="checkout-button" href="checkout.html">Proceed to checkout</a>
+              <a class="btn btn-outline" href="products.html">Continue shopping</a>
+            </div>
+
+            <p class="cart-note">Your cart lives in this browser's LocalStorage, so it survives a refresh. Adding items also sends a best-effort demo request to <code>POST /carts/add</code>; DummyJSON simulates writes and does not store them.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand brand--inverse" href="index.html" aria-label="ShopSmart home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-name">ShopSmart</span>
+        </a>
+        <p class="footer-tagline">Everyday essentials and considered finds, curated for the way you live.</p>
+        <p class="footer-demo">Demo storefront · Product data from the DummyJSON API.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="products.html">All products</a></li>
+          <li><a href="products.html?sort=rating">Top rated</a></li>
+          <li><a href="products.html?sort=discount">Special offers</a></li>
+          <li><a href="products.html?sort=price-asc">Best value</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Account</h3>
+        <ul>
+          <li><a href="profile.html">My profile</a></li>
+          <li><a href="cart.html">Shopping cart</a></li>
+          <li><a href="checkout.html">Checkout</a></li>
+          <li><a href="login.html">Sign in</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Support</h3>
+        <ul class="footer-contact">
+          <li><a href="mailto:hello@shopsmart.demo">hello@shopsmart.demo</a></li>
+          <li><a href="tel:+15550142026">+1 (555) 014-2026</a></li>
+        </ul>
+        <p class="footer-note">Mon–Fri, 9am – 6pm<br />Free returns within 30 days</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="footer-year">2026</span> ShopSmart. Educational project.</p>
+      <p>STQA Project · Step 1 · Front-end only</p>
+    </div>
+  </footer>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,2284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ShopSmart STQA – Complete Project Viva Preparation Guide</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #23201d; font-size: 10.4pt; line-height: 1.55; margin: 0;
+  }
+  .cover { page-break-after: always; height: 250mm; padding-top: 30mm; }
+  .cover .kicker { letter-spacing: .22em; text-transform: uppercase; font-size: 9pt; color: #b4552f; font-weight: 700; }
+  .cover h1 { font-size: 33pt; line-height: 1.12; margin: 10mm 0 6mm; letter-spacing: -.5pt; }
+  .cover h2 { font-size: 13pt; font-weight: 500; color: #5c5650; margin: 0 0 26mm; }
+  .cover .rule { height: 3px; width: 46mm; background: #b4552f; margin-bottom: 8mm; }
+  .cover .meta { font-size: 10pt; color: #4a443f; line-height: 1.9; }
+  .cover .meta b { color: #23201d; }
+  .cover .note { margin-top: 22mm; border-left: 3px solid #b4552f; padding: 4mm 0 4mm 5mm; font-size: 9.6pt; color: #4a443f; }
+  h1.part { font-size: 20pt; margin: 0 0 5mm; padding-bottom: 3mm; border-bottom: 2px solid #b4552f; page-break-before: always; letter-spacing: -.3pt; }
+  h2 { font-size: 13.5pt; margin: 8mm 0 3mm; color: #1b1917; }
+  h3 { font-size: 11pt; margin: 6mm 0 2mm; color: #b4552f; }
+  p { margin: 0 0 2.6mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1.4mm; }
+  table { width: 100%; border-collapse: collapse; margin: 3mm 0 5mm; font-size: 9.3pt; page-break-inside: avoid; }
+  th { background: #f3efea; text-align: left; padding: 2mm 2.5mm; border: 1px solid #ddd5cc; font-weight: 700; }
+  td { padding: 2mm 2.5mm; border: 1px solid #e4ddd5; vertical-align: top; }
+  tr:nth-child(even) td { background: #fbf9f7; }
+  code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.8pt; background: #f4f1ed; padding: .5mm 1.2mm; border-radius: 2px; }
+  pre { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.4pt; line-height: 1.45; background: #f7f4f0; border: 1px solid #e4ddd5; border-left: 3px solid #b4552f; padding: 3mm 4mm; white-space: pre-wrap; page-break-inside: avoid; margin: 3mm 0 5mm; }
+  .box { border: 1px solid #e4ddd5; background: #fbf9f7; padding: 3.5mm 4.5mm; margin: 4mm 0; page-break-inside: avoid; }
+  .box .t { font-weight: 700; font-size: 9.4pt; text-transform: uppercase; letter-spacing: .08em; color: #b4552f; margin-bottom: 1.5mm; }
+  .hinglish { background: #fdf6ef; border-left: 3px solid #d89b5a; padding: 2.5mm 4mm; margin: 2.5mm 0 4mm; font-size: 9.6pt; color: #46362a; }
+  .hinglish b { color: #9c5a1f; }
+  .qa { margin: 0 0 3.2mm; page-break-inside: avoid; }
+  .qa .q { font-weight: 700; color: #1b1917; }
+  .qa .a { margin-top: 1mm; }
+  .qa .f { font-size: 9pt; color: #6b635c; font-style: italic; margin-top: 1mm; }
+  .tag { display: inline-block; font-size: 7.8pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: #b4552f; padding: .6mm 1.8mm; border-radius: 2px; vertical-align: 1px; }
+  .tag.g { background: #4a7c59; }
+  .small { font-size: 9pt; color: #5c5650; }
+  .center { text-align: center; }
+  .pagebreak { page-break-before: always; }
+  .toc { font-size: 10pt; }
+  .toc div { padding: 1.6mm 0; border-bottom: 1px dotted #ddd5cc; }
+  .toc span { float: right; color: #8a817a; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="kicker">Software Testing &amp; Quality Assurance · Project 39</div>
+  <div class="rule"></div>
+  <h1>ShopSmart STQA<br>Complete Project<br>Viva Preparation Guide</h1>
+  <h2>E-Commerce Website Testing with Selenium, TestNG, Cypress, Jenkins, Extent Reports and Apache JMeter</h2>
+  <div class="meta">
+    <b>Application under test:</b> ShopSmart storefront + live DummyJSON REST API<br>
+    <b>Prepared from:</b> the actual project source, the Jenkins job script and the real build history<br>
+    <b>Verified build:</b> Jenkins Build #7 — SUCCESS (12 December 2026, 80.8 s)<br>
+    <b>Audience:</b> first-year B.Tech CSE student, beginner friendly
+  </div>
+  <div class="note">
+    <b>How this guide was made.</b> Every code snippet, locator, command, stage name, test result and
+    number in this document was read from the project itself: <code>Jenkinsfile</code>, the Jenkins job
+    configuration, the six Selenium tests, the Cypress spec, the three JMeter plans, the Extent report,
+    the JMeter summary and the Jenkins build logs for builds 1–7. Where a result does not exist, the
+    guide says so. Nothing is invented.
+  </div>
+</div>
+
+<h1 class="part">Contents</h1>
+<div class="toc">
+  <div>Part 1 — Project introduction</div>
+  <div>Part 2 — Complete project workflow</div>
+  <div>Part 3 — Selenium automation, class by class and test by test</div>
+  <div>Part 4 — Jenkins and CI/CD, line by line, plus Build #7</div>
+  <div>Part 5 — Extent Report</div>
+  <div>Part 6 — Apache JMeter and performance testing</div>
+  <div>Part 7 — Complete viva speaking script</div>
+  <div>Part 8 — Flowcharts and diagrams</div>
+  <div>Part 9 — 70 viva questions with answers</div>
+  <div>Part 10 — Tricky questions</div>
+  <div>Part 11 — Last-minute revision</div>
+</div>
+
+<div class="box" style="margin-top:8mm">
+  <div class="t">Read this first — what is real and what is not</div>
+  <p><b>Real and verified on this machine:</b> the ShopSmart website, 24 test cases across phases, the six
+  Selenium tests, one Cypress test (TC07), three JMeter plans with 100 samples each, the Extent report with
+  6 passed tests, the Jenkins job <code>ShopSmart-STQA-Pipeline</code>, and <b>Build #7 which finished
+  SUCCESS</b> on 12 December 2026 with 6/6 Selenium tests and 1/1 Cypress test.</p>
+  <p><b>Not real, do not claim:</b> there is no server-side ShopSmart backend (DummyJSON simulates writes), no
+  git commit or remote, no JMeter run inside Build #7 (stage 7 was skipped), and no unit tests. The Jenkins
+  job runs the pipeline as an inline script, not from a Git repository.</p>
+</div>
+
+<h1 class="part">Part 1 — Project introduction</h1>
+
+<h2>1.1 What is ShopSmart?</h2>
+<p>ShopSmart is a front-end e-commerce website. It looks and behaves like a small online store: a homepage,
+a product catalogue, product details, search, category filters, a shopping cart, a demo checkout, a demo
+login and a profile page.</p>
+<p>It is built with plain <b>HTML5, CSS3 and JavaScript</b>. There is no React, no backend and no database.
+All live data — 194 products, 24 categories, 208 users, login tokens — comes from the free public
+<b>DummyJSON REST API</b> at <code>https://dummyjson.com</code>. The cart is saved in the browser's
+<code>localStorage</code>, so it survives a page refresh.</p>
+<p>In this project ShopSmart is the <b>Application Under Test (AUT)</b>. We did not build it to sell
+products. We built it so that it can be tested like a real product.</p>
+
+<h2>1.2 What is the purpose of this project?</h2>
+<p>The purpose is to run one complete Software Testing and Quality Assurance cycle on a realistic web
+application, and to do every phase that a QA team does in industry:</p>
+<ol>
+  <li>Write requirements and a test plan (Phase 1–2).</li>
+  <li>Write and run manual test cases (Phase 3).</li>
+  <li>Automate the critical flows with Selenium WebDriver + TestNG (Phase 4).</li>
+  <li>Add a second automation tool, Cypress, for an end-to-end flow (Phase 6).</li>
+  <li>Generate a professional test report with Extent Reports (Phase 5).</li>
+  <li>Measure performance with Apache JMeter (Phase 7).</li>
+  <li>Report defects with evidence (Phase 8).</li>
+  <li>Map every requirement to a test and a defect in a Requirements Traceability Matrix (Phase 9).</li>
+  <li>Automate the whole test run in a Jenkins CI/CD pipeline (Phase 10).</li>
+</ol>
+<p>The final goal: one command, or one Jenkins button, runs build + tests + reports on every change, so a
+regression is caught in minutes instead of days.</p>
+
+<h2>1.3 Why did we choose this project?</h2>
+<ul>
+  <li><b>It has real asynchronous behaviour.</b> Every page waits for a real network call. That produces
+  real timing problems, real error states and real bugs — much better practice than a static HTML page.</li>
+  <li><b>It is already automation-friendly.</b> The HTML has stable IDs and <code>data-testid</code>
+  attributes, for example <code>#search-input</code>, <code>#product-grid</code>,
+  <code>.product-card[data-product-id]</code>. Tests do not depend on fragile positions.</li>
+  <li><b>It needs no infrastructure.</b> No database, no Docker, no paid service. A <code>python3 -m
+  http.server</code> is enough to serve it.</li>
+  <li><b>It covers all important test types.</b> Functional UI testing, API-backed flows, negative testing,
+  load testing against a public API, and CI.</li>
+  <li><b>It is honest.</b> The defects we found are real defects in our own code, not artificial ones.</li>
+</ul>
+
+<h2>1.4 What problem are we solving?</h2>
+<p>A storefront looks simple to a user: "open the site, search, add to cart, pay". Under that simple
+sentence there are many failure points: the API may be slow, a search may return nothing, a product may be
+out of stock, a category call may fail, a session may expire, a cart total may be wrong.</p>
+<p>Our project answers one practical question: <b>does ShopSmart keep working correctly when the user, the
+network and the data are not perfect?</b> We answer it with evidence: 24 test cases, 6 automated Selenium
+tests, 1 Cypress test, 3 load tests, 4 confirmed defects, and a CI pipeline that repeats the automated
+checks on demand.</p>
+
+<h2>1.5 What is software testing?</h2>
+<p><b>Software testing</b> is the process of checking a software product against its requirements, and
+finding the differences between what it should do and what it actually does.</p>
+<p>Testing is not "proving there are no bugs". Testing is a controlled way to <b>find information</b> about
+quality: which functions work, which fail, how badly, and under which conditions.</p>
+<table>
+  <tr><th>Term</th><th>Simple meaning</th><th>In our project</th></tr>
+  <tr><td>Error (mistake)</td><td>A human mistake while writing code</td><td><code>Number(product.stock) || MAX_QTY</code> turns a real stock of 0 into 99</td></tr>
+  <tr><td>Defect / bug</td><td>The wrong behaviour that the mistake creates in the product</td><td>BUG-001: an out-of-stock product can be added to the cart</td></tr>
+  <tr><td>Failure</td><td>What the user sees when the defect is triggered</td><td>Cart shows quantity 2 for a product with zero stock</td></tr>
+  <tr><td>Test case</td><td>A written check: steps, data, expected result</td><td>TC06 — add an in-stock product to the cart</td></tr>
+  <tr><td>Test suite</td><td>A group of test cases run together</td><td><code>testng.xml</code> → "ShopSmart Critical E2E Scenarios"</td></tr>
+</table>
+
+<h2>1.6 Objectives of our testing project</h2>
+<ol>
+  <li>Verify the critical user journeys: login, browse, search, filter, add to cart, checkout.</li>
+  <li>Verify negative behaviour: wrong password, no search results, out-of-stock product, empty cart.</li>
+  <li>Automate the repeatable checks so they can run without a human (Selenium, Cypress).</li>
+  <li>Produce readable evidence for a reviewer (Extent Report, JUnit XML, screenshots, logs).</li>
+  <li>Measure how the DummyJSON API behaves under load (JMeter: 20 users × 5 loops = 100 requests).</li>
+  <li>Log every confirmed defect with steps, evidence and root cause (4 defects, all Open).</li>
+  <li>Prove coverage with a Requirements Traceability Matrix (24 requirements).</li>
+  <li>Automate the whole run in Jenkins so the same checks execute in one click (Build #7 = SUCCESS).</li>
+</ol>
+
+<h2>1.7 Technologies and tools used (actual versions)</h2>
+<table>
+  <tr><th>Layer</th><th>Tool / technology</th><th>Version</th><th>Why it is used</th></tr>
+  <tr><td>Application</td><td>HTML5, CSS3, vanilla JavaScript</td><td>—</td><td>The ShopSmart storefront itself</td></tr>
+  <tr><td>Test data / API</td><td>DummyJSON REST API</td><td>live</td><td>Products, categories, users, login, carts</td></tr>
+  <tr><td>Language</td><td>Java (Temurin 21)</td><td>21.0.13</td><td>Language of the Selenium framework</td></tr>
+  <tr><td>Build tool</td><td>Apache Maven</td><td>3.10.0</td><td>Compile, resolve dependencies, run TestNG</td></tr>
+  <tr><td>Browser automation</td><td>Selenium WebDriver</td><td>4.27.0</td><td>Drive real Chrome</td></tr>
+  <tr><td>Driver manager</td><td>WebDriverManager</td><td>5.9.2</td><td>Downloads the matching ChromeDriver automatically</td></tr>
+  <tr><td>Test framework</td><td>TestNG</td><td>7.10.2</td><td>Annotations, assertions, suite XML, listener</td></tr>
+  <tr><td>Reporting</td><td>Extent Reports (Spark)</td><td>5.1.2</td><td>HTML dashboard with pass/fail and screenshots</td></tr>
+  <tr><td>Logging</td><td>Log4j2</td><td>2.24.3</td><td>Timestamped log file for every run</td></tr>
+  <tr><td>Second automation tool</td><td>Cypress</td><td>15.21.2</td><td>TC07 search flow, with a live API cross-check</td></tr>
+  <tr><td>Performance</td><td>Apache JMeter</td><td>5.6.3</td><td>Load test of 3 API endpoints</td></tr>
+  <tr><td>CI server</td><td>Jenkins LTS</td><td>2.580.3</td><td>Runs the pipeline, publishes reports</td></tr>
+  <tr><td>Browser</td><td>Google Chrome</td><td>158.0.8127.108</td><td>Browser under test</td></tr>
+  <tr><td>Server</td><td>Python <code>http.server</code></td><td>3.9.6</td><td>Serves the static site on 127.0.0.1:8000</td></tr>
+  <tr><td>OS</td><td>macOS</td><td>26.5.2</td><td>Test machine</td></tr>
+</table>
+
+<h2>1.8 Your 1-minute introduction (speak this)</h2>
+<div class="box">
+  <p>"Good morning sir / ma'am. My project is <b>ShopSmart</b>, an e-commerce website testing project for
+  STQA. ShopSmart is a storefront built with HTML, CSS and JavaScript. Its data comes from the DummyJSON
+  REST API, so products, search, categories, users and login are all real network calls.</p>
+  <p>I tested it in ten phases. I wrote requirements and a test plan, then manual test cases, then automated
+  the critical flows with Selenium WebDriver and TestNG using the Page Object Model. I added one Cypress
+  end-to-end test for search, generated an Extent HTML report, and load-tested three API endpoints with
+  JMeter using 20 virtual users and 100 requests each.</p>
+  <p>I found four real defects, for example an out-of-stock product that can still be added to the cart,
+  and I traced all 24 requirements in a traceability matrix. Finally I built a Jenkins CI/CD pipeline with
+  seven stages. <b>Build number 7 finished successfully</b>: six Selenium tests passed, the Cypress test
+  passed, and Jenkins published the Extent report and archived the evidence.</p>
+  <p>In short: a real application, a complete testing cycle, real defects, and an automated pipeline."</p>
+</div>
+<div class="hinglish">
+<b>Hinglish me:</b> "Sir, mera project ShopSmart hai — ek e-commerce website jo HTML, CSS aur JavaScript se
+bani hai, aur data DummyJSON API se aata hai. Maine isko poore testing life cycle se test kiya — manual test
+cases, Selenium + TestNG automation, Cypress test, Extent report, JMeter load testing, defect report aur
+traceability matrix. Char real bugs mile. Last me Jenkins pipeline banaya, 7 stages ke saath, aur Build #7
+successfully pass hua — 6 Selenium tests aur 1 Cypress test pass, report bhi publish hui."
+</div>
+
+<h1 class="part">Part 2 — Complete project workflow</h1>
+
+<h2>2.1 The ten phases, in order</h2>
+<table>
+  <tr><th>#</th><th>Phase</th><th>Main output</th><th>Tool</th></tr>
+  <tr><td>1</td><td>Application built (AUT)</td><td>8 HTML pages, 10 JS modules, 5 CSS files</td><td>HTML / CSS / JS</td></tr>
+  <tr><td>2</td><td>Requirements and test plan</td><td>Functional requirements, scope, strategy</td><td>Documents</td></tr>
+  <tr><td>3</td><td>Manual test cases and execution</td><td>Test case sheets with actual results</td><td>Browser + DevTools</td></tr>
+  <tr><td>4</td><td>Selenium automation</td><td>6 TestNG tests, 8 classes, POM</td><td>Selenium + Java + Maven</td></tr>
+  <tr><td>5</td><td>Extent reporting</td><td><code>reports/ExtentReport.html</code></td><td>Extent 5.1.2</td></tr>
+  <tr><td>6</td><td>Cypress end-to-end</td><td>TC07 search spec + 2 screenshots</td><td>Cypress 15</td></tr>
+  <tr><td>7</td><td>Performance testing</td><td>3 JMeter plans, 300 requests total</td><td>JMeter 5.6.3</td></tr>
+  <tr><td>8</td><td>Defect reporting</td><td>4 defects with evidence</td><td>Docs + screenshots</td></tr>
+  <tr><td>9</td><td>Traceability</td><td>24 requirements mapped</td><td>RTM document</td></tr>
+  <tr><td>10</td><td>CI/CD</td><td>Jenkinsfile + 7-stage job, Build #7 SUCCESS</td><td>Jenkins 2.580.3</td></tr>
+</table>
+
+<h2>2.2 The workflow, end to end</h2>
+<ol>
+  <li><b>Application.</b> The user opens <code>http://127.0.0.1:8000/index.html</code>. Python's static server
+  returns the files. The page's JavaScript then calls DummyJSON for categories and products.</li>
+  <li><b>Manual testing.</b> A tester opens each page in Chrome, follows the written test cases, and records
+  actual results. DevTools Network and Offline mode are used to force error states.</li>
+  <li><b>Selenium.</b> For the repeatable flows, Java code opens Chrome, finds elements by ID or CSS
+  selector, clicks and types like a user, and checks the result with assertions.</li>
+  <li><b>Test cases and execution.</b> TestNG runs the classes listed in <code>testng.xml</code>. Each method
+  is one test case (TC01…TC06). A listener records the result and captures a screenshot on failure.</li>
+  <li><b>TestNG.</b> TestNG decides order (<code>priority</code>), passes the <code>browser</code>
+  parameter, and writes JUnit XML into <code>target/surefire-reports/</code>.</li>
+  <li><b>Extent Reports.</b> The same listener writes every test into an HTML dashboard with categories,
+  timings and system information.</li>
+  <li><b>Jenkins pipeline.</b> Jenkins runs the same commands in a fixed order, on the project folder, and
+  stops if any stage fails.</li>
+  <li><b>Pipeline script.</b> A declarative <code>pipeline { }</code> block with 7 named stages. The executed
+  script is stored in the Jenkins job (Pipeline script), because the repository has no commit yet.</li>
+  <li><b>Build execution.</b> A build is one full run of that script. Build #7 is one such run.</li>
+  <li><b>Build #7.</b> Took 80.8 seconds, all executed stages green, 6/6 Selenium tests, 1/1 Cypress test,
+  reports published and archived. Jenkins marked it SUCCESS and it is kept forever.</li>
+  <li><b>Extent Report.</b> Jenkins copies <code>selenium-framework/reports</code> into the build and shows a
+  "ShopSmart Extent Report" link on the build page.</li>
+  <li><b>JMeter.</b> Three plans send 100 requests each to DummyJSON. Results show response times,
+  throughput and error percentage. Inside Jenkins this stage is optional and was skipped in Build #7.</li>
+  <li><b>Final result.</b> 6/6 automated UI tests pass, 1/1 Cypress passes, 99/100 requests succeed in two
+  plans and 100/100 in one, 4 defects are logged and open, and the pipeline is repeatable in one click.</li>
+</ol>
+
+<h2>2.3 How the parts connect (flowchart)</h2>
+<pre>
+                        +---------------------------+
+                        |   ShopSmart front end     |
+                        |  HTML + CSS + JavaScript  |
+                        +------------+--------------+
+                                     | fetch()
+                                     v
+                        +---------------------------+
+                        |  DummyJSON REST API       |
+                        | products, users, login    |
+                        +------------+--------------+
+                                     ^
+        +----------------------------+-----------------------------+
+        |                            |                             |
++-------+--------+          +--------+--------+          +---------+--------+
+| Selenium +     |          | Cypress TC07    |          | JMeter 3 plans   |
+| TestNG TC01-06 |          | search flow     |          | 100 requests each|
++-------+--------+          +--------+--------+          +---------+--------+
+        |                            |                             |
+        | JUnit XML + Extent HTML    | log + 2 screenshots         | JTL + HTML dashboard
+        +----------------------------+-----------------------------+
+                                     v
+                        +---------------------------+
+                        |  Jenkins pipeline (7 stages) |
+                        |  build -> test -> report -> archive |
+                        +---------------------------+
+</pre>
+
+<h2>2.4 What Build #7 actually did (real numbers)</h2>
+<table>
+  <tr><th>Item</th><th>Real value from the build</th></tr>
+  <tr><td>Job name</td><td><code>ShopSmart-STQA-Pipeline</code> (Pipeline script)</td></tr>
+  <tr><td>Build number</td><td>#7</td></tr>
+  <tr><td>Started by</td><td>User <i>Aavani P</i></td></tr>
+  <tr><td>Result</td><td><b>SUCCESS</b></td></tr>
+  <tr><td>Duration</td><td>80,794 ms (about 81 seconds)</td></tr>
+  <tr><td>Stages executed</td><td>6 of 7 (stage 7, JMeter, skipped because <code>RUN_JMETER=false</code>)</td></tr>
+  <tr><td>Selenium</td><td><code>Tests run: 6, Failures: 0, Errors: 0, Skipped: 0</code> in 35.25 s</td></tr>
+  <tr><td>Cypress</td><td><code>1 passing (6s)</code>, 2 screenshots archived</td></tr>
+  <tr><td>Extent report</td><td>Published as "ShopSmart Extent Report", 6 passed</td></tr>
+  <tr><td>Test trend</td><td>All green squares (no failed test in the trend graph)</td></tr>
+  <tr><td>Build kept?</td><td>Yes — <code>keepLog = true</code> ("Keep this build forever")</td></tr>
+  <tr><td>Artifacts</td><td>Extent HTML, surefire XML, Cypress log + screenshots, JMeter files</td></tr>
+</table>
+
+<h2>2.5 Final testing results at a glance</h2>
+<table>
+  <tr><th>Test type</th><th>Tool</th><th>Executed</th><th>Passed</th><th>Failed</th></tr>
+  <tr><td>Functional UI</td><td>Selenium + TestNG</td><td>6</td><td>6</td><td>0</td></tr>
+  <tr><td>End-to-end search</td><td>Cypress</td><td>1</td><td>1</td><td>0</td></tr>
+  <tr><td>API load (products)</td><td>JMeter</td><td>100 requests</td><td>100</td><td>0</td></tr>
+  <tr><td>API load (search)</td><td>JMeter</td><td>100 requests</td><td>99</td><td>1 (read timeout)</td></tr>
+  <tr><td>API load (login)</td><td>JMeter</td><td>100 requests</td><td>99</td><td>1 (read timeout)</td></tr>
+  <tr><td>Defects found</td><td>Manual + probes</td><td>4</td><td>—</td><td>4 Open</td></tr>
+</table>
+<p class="small">A 100% UI pass rate is not "bug-free". It means the six automated scenarios passed. The four
+defects below were found by exploratory testing and targeted probes, outside those six scenarios.</p>
+<h1 class="part">Part 3 — Selenium automation, class by class and test by test</h1>
+
+<h2>3.1 The concepts, from zero</h2>
+
+<h3>What is Selenium?</h3>
+<p>Selenium is a free, open-source set of tools for automating web browsers. It can open a browser, load a
+page, click buttons, type text and read text — exactly what a human tester does, but repeatable and fast.</p>
+
+<h3>What is Selenium WebDriver?</h3>
+<p>WebDriver is the part of Selenium that actually controls the browser. Your Java program sends commands
+(open URL, find element, click) to a small driver program, for example <code>chromedriver</code>, which
+controls Chrome through the official <b>W3C WebDriver protocol</b>.</p>
+<pre>
+Java test  --(method call)-->  Selenium library  --(HTTP + JSON)-->  chromedriver  -->  Chrome
+   ^                                                                                    |
+   +---------------------- result (text, state, exception) <----------------------------+
+</pre>
+
+<h3>Why did we use Selenium?</h3>
+<ul>
+  <li>It drives a <b>real browser</b>, so it tests what the user really gets, including JavaScript and API calls.</li>
+  <li>It works with <b>Java</b>, which is the language taught in our course, so the framework shows OOP,
+  inheritance, interfaces and collections.</li>
+  <li>It is free, has no licence limits, and integrates with Maven, TestNG, Extent Reports and Jenkins.</li>
+  <li>It supports Chrome, Firefox and Edge from the same code (our <code>DriverFactory</code> proves this).</li>
+</ul>
+
+<h3>How does browser automation work in our project?</h3>
+<ol>
+  <li><code>WebDriverManager.chromedriver().setup()</code> downloads a ChromeDriver that matches Chrome 158.</li>
+  <li><code>new ChromeDriver(options)</code> starts Chrome and opens a session.</li>
+  <li><code>driver.get("http://127.0.0.1:8000/index.html")</code> loads the page.</li>
+  <li><code>driver.findElement(By.id("search-input"))</code> finds the element in the page's DOM.</li>
+  <li><code>sendKeys("phone")</code> types and <code>click()</code> clicks.</li>
+  <li>Assertions check the result; TestNG marks pass or fail; the listener records it.</li>
+  <li><code>driver.quit()</code> closes the browser and frees memory.</li>
+</ol>
+
+<h3>What are locators?</h3>
+<p>A locator is the address of an element on the page. Selenium supports <code>id</code>, <code>name</code>,
+<code>className</code>, <code>tagName</code>, <code>linkText</code>, <code>cssSelector</code> and
+<code>xpath</code>. Our project uses <b>ID first</b>, then CSS selector, because both are fast and stable.</p>
+<table>
+  <tr><th>Locator</th><th>Real example from our code</th><th>Why</th></tr>
+  <tr><td>ID</td><td><code>By.id("login-button")</code></td><td>Unique, fastest, does not change</td></tr>
+  <tr><td>CSS selector</td><td><code>By.cssSelector(".product-card[data-product-id]")</code></td><td>Good for lists and repeated elements</td></tr>
+  <tr><td>CSS with attribute</td><td><code>By.cssSelector("#category-filter .chip[data-category='smartphones']")</code></td><td>Selects exactly one chip by data value</td></tr>
+  <tr><td>XPath</td><td>Not used in the final page objects</td><td>Slower and easy to break; we only used it while exploring</td></tr>
+</table>
+
+<h3>XPath vs CSS selector</h3>
+<table>
+  <tr><th></th><th>CSS selector</th><th>XPath</th></tr>
+  <tr><td>Speed</td><td>Faster in Chrome</td><td>Slower</td></tr>
+  <tr><td>Readability</td><td>Short: <code>#cart-items .cart-item-title a</code></td><td>Longer: <code>//div[@id='cart-items']//a</code></td></tr>
+  <tr><td>Power</td><td>Style, attributes, hierarchy</td><td>Also text, parents, axes, conditions</td></tr>
+  <tr><td>Our choice</td><td>Main locator style</td><td>Only for exploration, because our HTML has stable IDs</td></tr>
+</table>
+
+<h3>What are assertions?</h3>
+<p>An assertion is a check that must be true. If it is false, TestNG stops that test and marks it
+<b>FAIL</b>. Assertions are what turn "the browser did something" into "the browser did the right thing".</p>
+<table>
+  <tr><th>Assertion in our code</th><th>Plain meaning</th></tr>
+  <tr><td><code>Assert.assertTrue(profilePage.getCurrentUrl().contains("profile.html"))</code></td><td>The URL must contain profile.html</td></tr>
+  <tr><td><code>Assert.assertEquals(profilePage.getProfileName(), "Emily Johnson")</code></td><td>The name must be exactly Emily Johnson</td></tr>
+  <tr><td><code>Assert.assertFalse(profilePage.getProfileEmail().isEmpty())</code></td><td>The email must not be empty</td></tr>
+  <tr><td><code>Assert.assertEquals(detailsPage.getCartCount(), "1")</code></td><td>The cart badge must show 1</td></tr>
+  <tr><td><code>Assert.assertNotNull(detailsPage)</code></td><td>An in-stock product must have been found</td></tr>
+</table>
+<p>Every assertion has a <b>message</b>, for example <code>"Expected redirect to profile.html after valid
+login"</code>. When a test fails, that message appears in the console, the Extent report and Jenkins.</p>
+
+<h3>What are waits?</h3>
+<p>A wait tells Selenium to pause until a condition is true, instead of guessing with <code>sleep()</code>.
+ShopSmart loads data from the internet, so waits are essential.</p>
+<table>
+  <tr><th>Wait type</th><th>How it works</th><th>In our project</th></tr>
+  <tr><td>Implicit wait</td><td>Global polling when finding an element</td><td><code>implicitWait=5</code> seconds in <code>DriverFactory</code></td></tr>
+  <tr><td>Explicit wait</td><td>Wait for one condition, with a timeout</td><td><code>WebDriverWait</code> of <b>30 s</b> in <code>BasePage</code></td></tr>
+  <tr><td>Page load timeout</td><td>Maximum time for a page to load</td><td><code>pageLoadTimeout=30</code> seconds</td></tr>
+  <tr><td>Fluent wait</td><td>Explicit wait with polling interval and ignored exceptions</td><td>Not used; the standard explicit wait is enough</td></tr>
+</table>
+<p>The 30-second explicit wait is not random. Earlier, <code>explicitWait=15</code> caused an intermittent
+<code>TimeoutException</code> in TC06, because loading all 194 products can take longer than 15 seconds.
+The <code>config.properties</code> file documents this in a comment.</p>
+<p>The most valuable wait in our framework is not time-based at all:</p>
+<pre>waitForAttribute(PRODUCT_GRID, "aria-busy", "false");</pre>
+<p>The grid carries <code>aria-busy="true"</code> while it fetches products. Waiting for
+<code>"false"</code> means "wait until the API call has finished", which is far safer than waiting a fixed
+number of seconds.</p>
+
+<h3>What is a test case?</h3>
+<p>A test case is one written check with an ID, a purpose, preconditions, steps, test data, an expected
+result and a pass/fail rule. In Selenium, one <code>@Test</code> method is one test case, and its
+<code>description</code> is the title that appears in the Extent report.</p>
+
+<h3>How are the results generated?</h3>
+<ol>
+  <li>Maven Surefire runs the suite in <code>testng.xml</code>.</li>
+  <li>TestNG executes each <code>@Test</code> and passes the result to <code>TestListener</code>.</li>
+  <li>The listener writes to three places: console/log (<code>logs/</code>), Extent report
+  (<code>reports/ExtentReport.html</code>), and JUnit XML (<code>target/surefire-reports/</code>).</li>
+  <li>Jenkins reads the JUnit XML and shows the Test Result page; it copies the Extent HTML as a linked report.</li>
+</ol>
+
+<h2>3.2 The framework, class by class</h2>
+<table>
+  <tr><th>Class</th><th>Layer</th><th>Responsibility</th></tr>
+  <tr><td><code>ConfigReader</code></td><td>Config</td><td>Reads <code>config.properties</code>, allows <code>-D</code> overrides</td></tr>
+  <tr><td><code>DriverFactory</code></td><td>Driver</td><td>Creates and quits WebDriver, thread-safe</td></tr>
+  <tr><td><code>BasePage</code></td><td>Page object</td><td>Waits, click, type, header actions</td></tr>
+  <tr><td><code>HomePage</code></td><td>Page object</td><td>Homepage checks, open catalogue</td></tr>
+  <tr><td><code>LoginPage</code></td><td>Page object</td><td>Login fields, error banner, success navigation</td></tr>
+  <tr><td><code>ProductsPage</code></td><td>Page object</td><td>Catalogue count, titles, prices, search, category chips</td></tr>
+  <tr><td><code>ProductDetailsPage</code></td><td>Page object</td><td>Title, price, category, stock, add to cart</td></tr>
+  <tr><td><code>CartPage</code></td><td>Page object</td><td>Cart rows, item titles, subtotal, total</td></tr>
+  <tr><td><code>ProfilePage</code></td><td>Page object</td><td>Profile name, email, logout</td></tr>
+  <tr><td><code>ExtentManager</code></td><td>Utility</td><td>Owns the single Extent report instance</td></tr>
+  <tr><td><code>ScreenshotUtil</code></td><td>Utility</td><td>Saves a PNG on failure, never throws</td></tr>
+  <tr><td><code>BaseTest</code></td><td>Test base</td><td>Setup and teardown for every test method</td></tr>
+  <tr><td><code>TestListener</code></td><td>Listener</td><td>Logs, Extent entries, failure screenshots</td></tr>
+  <tr><td><code>LoginTest</code>, <code>ProductTest</code>, <code>CartTest</code></td><td>Tests</td><td>TC01–TC06</td></tr>
+</table>
+<p class="small">There is also <code>FrameworkSmokeTest</code> in the source tree, but it is <b>not</b> listed
+in <code>testng.xml</code>, so it does not run in the suite. That is why the suite has exactly 6 tests, not 7.</p>
+
+<h3>config.properties</h3>
+<pre>baseUrl=http://127.0.0.1:8000
+browser=chrome
+headless=false
+implicitWait=5
+explicitWait=30
+pageLoadTimeout=30</pre>
+<p><code>headless=false</code> means a visible Chrome window. A JVM system property can override any key,
+for example <code>mvn test -Dheadless=true</code>. This is exactly what the <code>HEADLESS</code> parameter
+of the pipeline was designed for.</p>
+
+<h3>ConfigReader — how the override works</h3>
+<pre>public static String get(String key) {
+    String sysValue = System.getProperty(key);        // 1. -Dheadless=true wins
+    if (sysValue != null &amp;&amp; !sysValue.isBlank()) return sysValue.trim();
+    String fileValue = PROPERTIES.getProperty(key);   // 2. otherwise config.properties
+    if (fileValue == null || fileValue.isBlank())
+        throw new IllegalArgumentException("Missing required config key: " + key);
+    return fileValue.trim();
+}</pre>
+<p>Properties are loaded once into a static field, so the file is read one time per JVM. If the classpath
+copy is missing, it falls back to <code>src/main/resources/config.properties</code>. A missing key throws a
+clear error instead of returning <code>null</code>.</p>
+
+<h3>DriverFactory — browser lifecycle</h3>
+<pre>private static final ThreadLocal&lt;WebDriver&gt; DRIVER = new ThreadLocal&lt;&gt;();
+
+public static WebDriver initDriver(String browser) {
+    if (DRIVER.get() != null) return DRIVER.get();          // reuse in the same thread
+    ...
+    WebDriver webDriver = createDriver(target, headless);   // switch: chrome / firefox / edge
+    webDriver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+    webDriver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
+    if (!headless) webDriver.manage().window().maximize();
+    DRIVER.set(webDriver);
+    return webDriver;
+}</pre>
+<ul>
+  <li><b>ThreadLocal</b> means two parallel tests never share one browser. This is the standard first step
+  before parallel execution.</li>
+  <li><b>WebDriverManager</b> removes the old problem of "ChromeDriver version does not match Chrome".</li>
+  <li>Headless mode adds <code>--headless=new --no-sandbox --disable-dev-shm-usage</code>, which is what a CI
+  agent needs.</li>
+  <li><code>quitDriver()</code> always calls <code>quit()</code> inside <code>finally</code> and clears the
+  ThreadLocal, so a stuck session cannot leak into the next test.</li>
+</ul>
+
+<h3>BasePage — the shared toolbox</h3>
+<pre>protected WebElement waitForVisible(By locator) {
+    return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+}
+
+protected void click(By locator) {
+    WebElement element = waitForPresent(locator);
+    scrollIntoView(element);                    // JavaScript scrollIntoView
+    wait.until(ExpectedConditions.elementToBeClickable(element)).click();
+}</pre>
+<p>Every page object inherits these. This is the <b>Page Object Model (POM)</b>: locators and page actions
+live in one class per page, and tests call readable methods such as <code>homePage.openShop()</code>. If the
+HTML changes, you edit one page class, not every test.</p>
+<table>
+  <tr><th>BasePage method</th><th>What it does</th></tr>
+  <tr><td><code>waitForPresent</code> / <code>waitForVisible</code> / <code>waitForClickable</code></td><td>Three explicit-wait shortcuts</td></tr>
+  <tr><td><code>scrollIntoView</code></td><td>Brings an element into view before clicking</td></tr>
+  <tr><td><code>waitForAttribute</code></td><td>Waits for an attribute value, used for <code>aria-busy</code></td></tr>
+  <tr><td><code>waitForUrlContains</code></td><td>Waits for navigation, used after login and category click</td></tr>
+  <tr><td><code>searchFor(query)</code></td><td>Types in the header search, clicks, returns a ProductsPage</td></tr>
+  <tr><td><code>openAccount()</code> / <code>openCart()</code></td><td>Header navigation, returns the next page object</td></tr>
+  <tr><td><code>getCartCount()</code></td><td>Reads the header cart badge text</td></tr>
+</table>
+
+<h3>Page objects — the real locators</h3>
+<table>
+  <tr><th>Page object</th><th>Locators (exact)</th><th>Key methods</th></tr>
+  <tr><td><code>HomePage</code></td><td><code>#hero-shop-now</code>, <code>#category-grid</code>, <code>#trending-grid</code></td><td><code>isLoaded()</code>, <code>openShop()</code></td></tr>
+  <tr><td><code>LoginPage</code></td><td><code>#login-username</code>, <code>#login-password</code>, <code>#login-button</code>, <code>#use-demo</code>, <code>#login-error</code></td><td><code>loginAs()</code>, <code>loginAndExpectSuccess()</code>, <code>isErrorDisplayed()</code></td></tr>
+  <tr><td><code>ProductsPage</code></td><td><code>#product-grid</code>, <code>.product-card[data-product-id]</code>, <code>.product-card .product-title a</code>, <code>.product-card .price</code>, <code>#results-title</code>, <code>#results-count</code>, <code>#products-empty</code></td><td><code>waitForProductsLoaded()</code>, <code>getDisplayedProductCount()</code>, <code>getProductTitles()</code>, <code>selectCategory()</code>, <code>isCategoryChipActive()</code>, <code>openProductByIndex()</code></td></tr>
+  <tr><td><code>ProductDetailsPage</code></td><td><code>#product-detail</code>, <code>#product-title</code>, <code>#product-price</code>, <code>#product-category</code>, <code>#product-quantity</code>, <code>#add-to-cart</code>, <code>#product-stock</code>, toast</td><td><code>waitForLoaded()</code>, <code>isInStock()</code>, <code>addToCart()</code></td></tr>
+  <tr><td><code>CartPage</code></td><td><code>#cart-items</code>, <code>[data-cart-item]</code>, <code>.cart-item-title a</code>, <code>#cart-subtotal</code>, <code>#cart-total</code>, <code>#clear-cart</code>, <code>#checkout-button</code></td><td><code>getCartItemRowCount()</code>, <code>getCartItemTitles()</code>, <code>getTotal()</code></td></tr>
+  <tr><td><code>ProfilePage</code></td><td><code>#profile-content</code>, <code>#profile-name</code>, <code>#profile-email</code>, <code>#logout-button</code>, <code>#profile-guest</code></td><td><code>waitForLoaded()</code>, <code>getProfileName()</code>, <code>getProfileEmail()</code></td></tr>
+</table>
+
+<h3>BaseTest — setup and teardown</h3>
+<pre>@BeforeMethod(alwaysRun = true)
+@Parameters({"browser"})
+public void setUp(@Optional String browser) {
+    String targetBrowser = (browser != null &amp;&amp; !browser.isBlank())
+        ? browser : ConfigReader.getBrowser();
+    String startUrl = ConfigReader.getBaseUrl() + "/index.html";
+    driver = DriverFactory.initDriver(targetBrowser);
+    driver.get(startUrl);
+}
+
+@AfterMethod(alwaysRun = true)
+public void tearDown() { DriverFactory.quitDriver(); }</pre>
+<p>Every test method gets a <b>fresh browser</b> and starts on the homepage. That keeps tests independent:
+TC06 starts with an empty cart because <code>localStorage</code> belongs to that new browser profile.
+<code>alwaysRun = true</code> means teardown also runs when the test fails.</p>
+
+<h3>TestListener — how results are recorded</h3>
+<table>
+  <tr><th>TestNG callback</th><th>What our listener does</th></tr>
+  <tr><td><code>onStart</code></td><td>Logs "Suite Started", creates the Extent report</td></tr>
+  <tr><td><code>onTestStart</code></td><td>Creates an Extent node with the test name and description, sets the category to the class name, logs parameters</td></tr>
+  <tr><td><code>onTestSuccess</code></td><td>Writes PASS with the duration in ms and seconds</td></tr>
+  <tr><td><code>afterInvocation</code></td><td>If the test failed, captures a screenshot <b>before</b> teardown closes the browser</td></tr>
+  <tr><td><code>onTestFailure</code></td><td>Writes FAIL with the exception, the message, the first 12 stack-trace lines and the screenshot embedded as Base64</td></tr>
+  <tr><td><code>onTestSkipped</code></td><td>Writes SKIP with the reason</td></tr>
+  <tr><td><code>onFinish</code></td><td>Sets system info (suite, total, passed, failed, skipped) and flushes the report to disk</td></tr>
+</table>
+<p>Why <code>afterInvocation</code>? TestNG closes the browser in <code>@AfterMethod</code>, and the order of
+listeners and configuration methods can otherwise take the screenshot after <code>quit()</code>. Capturing
+in <code>afterInvocation</code> guarantees the page is still open.</p>
+
+<h3>ScreenshotUtil</h3>
+<pre>public static Path captureScreenshot(WebDriver driver, String testName) {
+    if (!(driver instanceof TakesScreenshot screenshotDriver)) { ... return null; }
+    Files.createDirectories(SCREENSHOT_DIR);                       // screenshots/
+    Path destination = SCREENSHOT_DIR.resolve(
+        safeName + "_" + LocalDateTime.now().format(TIMESTAMP_FORMAT) + ".png");
+    File source = screenshotDriver.getScreenshotAs(OutputType.FILE);
+    Files.copy(source.toPath(), destination, REPLACE_EXISTING);
+    return destination;   // on any error: log and return null, never hide the real failure
+}</pre>
+<p>The method returns <code>null</code> instead of throwing, so a screenshot problem can never replace the
+real test failure.</p>
+
+<h2>3.3 The six test cases, one by one</h2>
+<p>All six passed in Build #7. Times are the real durations from the Jenkins JUnit result.</p>
+
+<h3>TC01 — tc01_validLogin <span class="tag g">PASSED · 2.375 s</span></h3>
+<table>
+  <tr><th style="width:32%">Item</th><th>Detail</th></tr>
+  <tr><td>What is tested</td><td>Login with the DummyJSON demo account (<code>emilys</code> / <code>emilyspass</code>)</td></tr>
+  <tr><td>Why</td><td>Login is the gate to the profile. A broken login blocks a real user completely.</td></tr>
+  <tr><td>Preconditions</td><td>Site running on 8000, DummyJSON reachable, no session</td></tr>
+  <tr><td>Steps</td><td>1. Open homepage. 2. Click the account link. 3. Type username. 4. Type password. 5. Click Login. 6. Wait for <code>profile.html</code>.</td></tr>
+  <tr><td>Expected</td><td>Redirect to profile, name "Emily Johnson", non-empty email</td></tr>
+  <tr><td>Actual</td><td>All four assertions true; passed in 2.375 s</td></tr>
+  <tr><td>Pass rule</td><td>URL contains <code>profile.html</code> AND profile visible AND name equals "Emily Johnson" AND email not empty</td></tr>
+</table>
+
+<h3>TC02 — tc02_invalidLogin <span class="tag g">PASSED · 1.483 s</span></h3>
+<table>
+  <tr><th style="width:32%">Item</th><th>Detail</th></tr>
+  <tr><td>What is tested</td><td>Negative login: <code>invalid_user</code> / <code>wrong_password</code></td></tr>
+  <tr><td>Why</td><td>A wrong password must never log a user in, and the error must be understandable.</td></tr>
+  <tr><td>Steps</td><td>1. Open homepage. 2. Click account. 3. Type invalid credentials. 4. Click Login.</td></tr>
+  <tr><td>Expected</td><td>Error banner visible, message contains "Incorrect username or password", user stays on <code>login.html</code></td></tr>
+  <tr><td>Actual</td><td>All three assertions true; passed in 1.483 s</td></tr>
+  <tr><td>Pass rule</td><td>Error displayed AND message correct AND URL still <code>login.html</code></td></tr>
+</table>
+
+<h3>TC03 — tc03_productLoading <span class="tag g">PASSED · 1.511 s</span></h3>
+<table>
+  <tr><th style="width:32%">Item</th><th>Detail</th></tr>
+  <tr><td>What is tested</td><td>Catalogue loads products with a name and a price on every visible card</td></tr>
+  <tr><td>Why</td><td>If the catalogue is empty, no other shopping flow can work. This is the smoke test of the shop.</td></tr>
+  <tr><td>Steps</td><td>1. Check homepage sections are visible. 2. Click "Shop now". 3. Wait for <code>aria-busy="false"</code>. 4. Count cards. 5. Check names and prices.</td></tr>
+  <tr><td>Expected</td><td>At least one product; every card has a non-empty title and a price starting with "$"</td></tr>
+  <tr><td>Actual</td><td>194 products available, cards rendered, assertions true</td></tr>
+  <tr><td>Pass rule</td><td>Count &gt; 0 AND <code>areProductNamesAndPricesVisible()</code> is true</td></tr>
+</table>
+
+<h3>TC04 — tc04_productSearch <span class="tag g">PASSED · 7.215 s</span></h3>
+<table>
+  <tr><th style="width:32%">Item</th><th>Detail</th></tr>
+  <tr><td>What is tested</td><td>Search for "phone" returns matches; a nonsense query returns the empty state</td></tr>
+  <tr><td>Why</td><td>Search is the fastest path to a product, and it has two very different outcomes (results and no results).</td></tr>
+  <tr><td>Steps</td><td>1. Type "phone" in the header. 2. Click search. 3. Read the heading and titles. 4. Search <code>zzzznotfound123</code>. 5. Count cards and check the empty message.</td></tr>
+  <tr><td>Expected</td><td>Heading "Search results"; at least one title contains "phone"; nonsense query gives 0 cards plus empty state</td></tr>
+  <tr><td>Actual</td><td>All assertions true; this is the slowest test because it makes two API calls</td></tr>
+  <tr><td>Pass rule</td><td>Heading equals "Search results" AND titles not empty AND a title contains "phone" AND card count 0 AND empty state visible</td></tr>
+</table>
+<p class="small">Note the honest assertion: only <b>one</b> title must contain "phone". DummyJSON searches
+title, description, brand and category, so a result like "Oppo A57" is a correct match.</p>
+
+<h3>TC05 — tc05_categoryFiltering <span class="tag g">PASSED · 2.590 s</span></h3>
+<table>
+  <tr><th style="width:32%">Item</th><th>Detail</th></tr>
+  <tr><td>What is tested</td><td>Selecting the "smartphones" chip filters the catalogue</td></tr>
+  <tr><td>Why</td><td>Filtering changes the URL, the heading, the chip state and the data. A wrong filter shows wrong products.</td></tr>
+  <tr><td>Steps</td><td>1. Open catalogue. 2. Click the smartphones chip. 3. Check URL, chip state, heading, count. 4. Open the first product and read its category.</td></tr>
+  <tr><td>Expected</td><td>URL contains <code>category=smartphones</code>; chip has class <code>is-active</code>; heading "Smartphones"; count &gt; 0; opened product category "Smartphones"</td></tr>
+  <tr><td>Actual</td><td>All five assertions true</td></tr>
+  <tr><td>Pass rule</td><td>All five checks true</td></tr>
+</table>
+
+<h3>TC06 — tc06_addToCart <span class="tag g">PASSED · 2.332 s</span></h3>
+<table>
+  <tr><th style="width:32%">Item</th><th>Detail</th></tr>
+  <tr><td>What is tested</td><td>Adding an in-stock product updates the header badge and the cart page</td></tr>
+  <tr><td>Why</td><td>The cart is the business core. A wrong badge or a missing row means lost sales.</td></tr>
+  <tr><td>Steps</td><td>1. Open catalogue. 2. Loop over cards until one is in stock. 3. Read its title. 4. Click Add to cart. 5. Check badge. 6. Open the cart. 7. Check rows, title, total.</td></tr>
+  <tr><td>Expected</td><td>Badge "1"; exactly one cart row; the cart contains the selected title; total is not "$0.00"</td></tr>
+  <tr><td>Actual</td><td>All assertions true</td></tr>
+  <tr><td>Pass rule</td><td>Badge equals "1" AND row count 1 AND title present AND total non-zero</td></tr>
+</table>
+<p>The loop is important. A fixed product index would break whenever DummyJSON changes stock. The test asks
+the page "is this one in stock?", goes back with <code>driver.navigate().back()</code> and waits for the grid
+again, so it is data-independent.</p>
+
+<h2>3.4 What the suite does NOT cover</h2>
+<ul>
+  <li>Checkout, users page, logout and responsive layouts are covered manually and by Cypress probes, not by
+  Selenium.</li>
+  <li>There is no data-driven or cross-browser run: the suite runs Chrome only (Firefox and Edge are
+  supported by the factory but not executed).</li>
+  <li><code>FrameworkSmokeTest</code> exists but is not in the suite XML.</li>
+  <li>No parallel execution, even though <code>DriverFactory</code> is ThreadLocal-ready.</li>
+</ul>
+
+<h1 class="part">Part 4 — Jenkins and CI/CD, line by line, plus Build #7</h1>
+
+<h2>4.1 Jenkins from the absolute basics</h2>
+
+<h3>What is Jenkins?</h3>
+<p>Jenkins is a free, open-source <b>automation server</b>. It runs jobs for you: it executes commands,
+records the output, publishes reports and tells you pass or fail. In our project it runs Maven, Selenium,
+Cypress and (optionally) JMeter, and it publishes the Extent report.</p>
+
+<h3>Why is Jenkins used?</h3>
+<ul>
+  <li>It runs the same steps the same way every time, so results are comparable.</li>
+  <li>It runs without a human, so tests are not skipped when someone is busy.</li>
+  <li>It keeps history: build number, console log, test trend, artifacts.</li>
+  <li>It gives one clear status — SUCCESS or FAILURE — for the whole test run.</li>
+</ul>
+
+<h3>What is CI/CD?</h3>
+<table>
+  <tr><th>Term</th><th>Full form</th><th>Meaning</th><th>In our pipeline</th></tr>
+  <tr><td>CI</td><td>Continuous Integration</td><td>Every change is built and tested automatically, soon after it is made</td><td>Stages 1–6 build and test on every build</td></tr>
+  <tr><td>CD</td><td>Continuous Delivery</td><td>The tested build is always ready to release</td><td>Reports and artifacts are archived and ready to hand over</td></tr>
+  <tr><td>CD</td><td>Continuous Deployment</td><td>Every passing build is released automatically</td><td><b>Not implemented</b> — we have no server to deploy to</td></tr>
+</table>
+
+<h3>What is a pipeline?</h3>
+<p>A pipeline is the ordered set of stages that turns source code into a tested, reported result. In Jenkins
+a <b>declarative pipeline</b> is written inside one block: <code>pipeline { ... }</code>.</p>
+
+<h3>What is a Jenkinsfile?</h3>
+<p>A Jenkinsfile is a text file that contains the pipeline definition, written in Groovy syntax. Because it is
+a file, it can be versioned with the code. Our executed pipeline is stored as an inline <b>Pipeline
+script</b> in the job, because the repository has no git commit yet. A newer, hardened copy is also saved in
+the project root as <code>Jenkinsfile</code>.</p>
+
+<h3>What is a stage? What is a step?</h3>
+<p>A <b>stage</b> is a named phase, shown as a block in the Jenkins UI, for example "2. Maven Build". A
+<b>step</b> is one action inside a stage, for example <code>sh 'mvn -B test'</code>. One stage can hold many
+steps.</p>
+
+<h3>What is a build?</h3>
+<p>A build is one complete execution of the pipeline. It gets a number (#1, #2, … #7), a start time, a
+duration, a result and a console log. Build #7 is the first fully successful run of our pipeline.</p>
+
+<h3>Other words you must know</h3>
+<table>
+  <tr><th>Word</th><th>Meaning in our job</th></tr>
+  <tr><td>Agent / node</td><td>The machine that runs the pipeline. Ours is the built-in node, named <code>jenkins</code>, on this Mac.</td></tr>
+  <tr><td>Workspace</td><td>The folder the build runs in. Ours is forced to the project folder by <code>customWorkspace</code>.</td></tr>
+  <tr><td>Parameter</td><td>An input shown on "Build with Parameters", e.g. <code>RUN_JMETER</code>.</td></tr>
+  <tr><td>Post action</td><td>Work that runs after the stages, whatever the result (publish, archive, clean up).</td></tr>
+  <tr><td>Artifact</td><td>A file Jenkins saves with the build, e.g. the Extent HTML or a screenshot.</td></tr>
+  <tr><td>Plugin</td><td>An add-on that adds a feature, e.g. JUnit or HTML Publisher.</td></tr>
+  <tr><td>Console output</td><td>The full text log of the build, one line per command output.</td></tr>
+  <tr><td>Keep this build forever</td><td>A flag that stops Jenkins from deleting the build when old builds are rotated.</td></tr>
+</table>
+
+<h2>4.2 The installed Jenkins and plugins</h2>
+<table>
+  <tr><th>Item</th><th>Value found on the machine</th></tr>
+  <tr><td>Jenkins version</td><td>2.580.3 (LTS)</td></tr>
+  <tr><td>URL</td><td><code>http://127.0.0.1:8080</code></td></tr>
+  <tr><td>Home</td><td><code>~/.jenkins</code></td></tr>
+  <tr><td>Job</td><td><code>ShopSmart-STQA-Pipeline</code>, type Pipeline, definition "Pipeline script"</td></tr>
+  <tr><td>Plugins used by our job</td><td>Pipeline (workflow-aggregator), Git, JUnit, HTML Publisher, Timestamper, Mailer</td></tr>
+  <tr><td>Plugins installed but not used</td><td>GitHub, GitHub Branch Source (installed by the suggested set)</td></tr>
+</table>
+<p class="small">The job also has the Git plugin installed, but our job does not check out from git. Do not
+claim SCM checkout: the repository has no commit and the job uses an inline script.</p>
+
+<h2>4.3 The executed pipeline, line by line</h2>
+<p>Below is the script that produced Build #7. It has 316 lines; the comments here explain every block in the
+same order.</p>
+
+<h3>Block 1 — agent</h3>
+<pre>pipeline {
+    agent {
+        node {
+            label ''
+            customWorkspace "${params.PROJECT_DIR}"
+        }
+    }</pre>
+<ul>
+  <li><code>pipeline {</code> starts a declarative pipeline.</li>
+  <li><code>agent { node { ... } }</code> says "run on a node". No label means any available node; the
+  built-in node is used.</li>
+  <li><code>label ''</code> is an empty label filter, so the job does not wait for a specially labelled
+  agent.</li>
+  <li><code>customWorkspace</code> forces the build to run in the real project folder instead of
+  <code>~/.jenkins/workspace/...</code>. This is necessary because the project is not cloned from git, and
+  it is why the build page shows "Running in /Users/aavani/Desktop/external assignment /stlc project".</li>
+</ul>
+<div class="box">
+  <div class="t">Why no checkout step?</div>
+  <p>With the definition "Pipeline script", the Groovy code is stored inside the job, so Jenkins does not
+  clone anything. A <code>checkout scm</code> would fail here, because the git repository has no commit and
+  no remote.</p>
+</div>
+
+<h3>Block 2 — parameters</h3>
+<pre>parameters {
+    string(name: 'PROJECT_DIR',
+           defaultValue: '/Users/aavani/Desktop/external assignment /stlc project',
+           description: 'ShopSmart project directory')
+    booleanParam(name: 'HEADLESS', defaultValue: true, ...)
+    booleanParam(name: 'SKIP_CYPRESS', defaultValue: false, ...)
+    booleanParam(name: 'RUN_JMETER', defaultValue: false, ...)
+    string(name: 'JMETER_USERS', defaultValue: '5', ...)
+    string(name: 'JMETER_LOOPS', defaultValue: '2', ...)
+}</pre>
+<table>
+  <tr><th>Parameter</th><th>Default</th><th>Effect</th></tr>
+  <tr><td><code>PROJECT_DIR</code></td><td>the full project path</td><td>Chooses the workspace folder</td></tr>
+  <tr><td><code>HEADLESS</code></td><td>true</td><td>Intended to run Chrome headless. See the limitation below.</td></tr>
+  <tr><td><code>SKIP_CYPRESS</code></td><td>false</td><td>When true, stage 6 is skipped</td></tr>
+  <tr><td><code>RUN_JMETER</code></td><td>false</td><td>When true, stage 7 runs the load tests</td></tr>
+  <tr><td><code>JMETER_USERS</code></td><td>5</td><td>Passed as <code>-Jusers=5</code></td></tr>
+  <tr><td><code>JMETER_LOOPS</code></td><td>2</td><td>Passed as <code>-Jloops=2</code></td></tr>
+</table>
+<p class="small"><b>Real limitation:</b> the executed script does not pass <code>HEADLESS</code> to Maven
+(stage 4 runs plain <code>mvn -B test</code>), so <code>headless=false</code> from
+<code>config.properties</code> was used and Chrome opened visibly. The repository Jenkinsfile fixes this with
+<code>mvn -B test -Dheadless=${params.HEADLESS}</code>. Say this honestly if asked.</p>
+
+<h3>Block 3 — environment</h3>
+<pre>environment {
+    JAVA_HOME = '/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home'
+    PATH = "/Users/aavani/.nvm/versions/node/v25.9.0/bin:
+            /Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin:
+            /opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+    MAVEN_OPTS = '-Dfile.encoding=UTF-8'
+    APP_URL = 'http://127.0.0.1:8000'
+}</pre>
+<ul>
+  <li><b>JAVA_HOME</b> pins Temurin 21. The Mac default was Java 27, and Jenkins itself needs 17 or 21.
+  Build #3 failed with <code>release version 25 not supported</code>: this line is the fix.</li>
+  <li><b>PATH</b> includes the nvm Node folder. Build #3 also failed with <code>node: command not
+  found</code>: that is why the full nvm path is written here. Jenkins does not read your shell profile
+  (<code>.zshrc</code>), so tools installed for your shell must be added explicitly.</li>
+  <li><b>MAVEN_OPTS</b> forces UTF-8, so the currency symbol and product names cannot break the build.</li>
+  <li><b>APP_URL</b> is the address the tests use, kept in one place.</li>
+</ul>
+
+<h3>Stage 1 — Prepare Source</h3>
+<pre>sh '''
+    set -eu
+    echo "===== ENVIRONMENT CHECK ====="
+    echo "Project directory: $PWD"
+    java -version
+    mvn -version
+    node --version
+    npm --version
+
+    echo "===== REQUIRED FILE CHECK ====="
+    test -f selenium-framework/pom.xml
+    test -f cypress/package.json
+    test -f index.html
+    echo "All required project files found."
+'''</pre>
+<ul>
+  <li><code>set -eu</code>: stop on any error (<code>-e</code>) and stop on an undefined variable
+  (<code>-u</code>). This makes the stage fail loudly instead of continuing with a broken environment.</li>
+  <li>The four version commands prove which Java, Maven, Node and npm the build really used. In Build #7 the
+  log shows Java 21.0.13, Maven 3.10.0, Node v25.9.0, npm 11.12.1.</li>
+  <li><code>test -f</code> checks three key files. If one is missing, the stage exits non-zero.</li>
+</ul>
+
+<h3>Stage 2 — Maven Build</h3>
+<pre>sh '''
+    set -eu
+    cd selenium-framework
+    mvn -B -DskipTests clean test-compile
+'''</pre>
+<ul>
+  <li><code>cd selenium-framework</code>: the Maven project is not at the repo root.</li>
+  <li><code>-B</code> = batch mode, no interactive progress, clean log lines.</li>
+  <li><code>clean</code> deletes <code>target/</code>, so no old class file can hide a compile error.</li>
+  <li><code>test-compile</code> compiles main and test sources but does not run tests. The build fails here
+  fast if the code does not compile.</li>
+  <li><code>-DskipTests</code> is redundant with <code>test-compile</code>, but harmless and explicit.</li>
+  <li>In Build #7 this stage printed <code>[INFO] BUILD SUCCESS</code>.</li>
+</ul>
+
+<h3>Stage 3 — Start ShopSmart Server</h3>
+<pre>sh '''
+    set -eu
+    echo "===== STARTING SHOPSMART SERVER ====="
+    if curl -fsS "$APP_URL/index.html" >/dev/null 2>&1; then
+        echo "Server is already running."
+    else
+        nohup python3 -m http.server 8000 --bind 127.0.0.1 > server.log 2>&1 &amp;
+        echo $! > .shopsmart-server.pid
+        for i in $(seq 1 20); do
+            if curl -fsS "$APP_URL/index.html" >/dev/null 2>&1; then
+                echo "ShopSmart server started successfully."
+                break
+            fi
+            sleep 1
+        done
+        curl -fsS "$APP_URL/index.html" >/dev/null
+    fi
+'''</pre>
+<ul>
+  <li><code>curl -fsS</code>: silent, but fail on HTTP errors. This is the readiness check.</li>
+  <li>If the site already answers, the build <b>reuses</b> that server and does not start a second one.</li>
+  <li><code>nohup ... &amp;</code> starts Python's static server in the background so the stage can end.</li>
+  <li><code>echo $! &gt; .shopsmart-server.pid</code> saves the process ID, so cleanup can kill
+  <b>only this</b> server and never the user's own server.</li>
+  <li>The loop waits up to 20 seconds, then the final <code>curl</code> makes the stage fail if the site still
+  does not answer. Without that last line a failed start could pass silently.</li>
+  <li><code>--bind 127.0.0.1</code> keeps the server local to this machine.</li>
+</ul>
+<p>In Build #7 the log ends with "ShopSmart server stopped." and the PID file was removed, so the cleanup ran
+and no stray server was left behind.</p>
+
+<h3>Stage 4 — Selenium TestNG Suite</h3>
+<pre>sh '''
+    set -eu
+    echo "===== RUNNING SELENIUM TESTS ====="
+    cd selenium-framework
+    mvn -B test
+'''</pre>
+<ul>
+  <li><code>mvn test</code> runs Surefire, which reads <code>testng.xml</code> and executes the three test
+  classes: LoginTest, ProductTest, CartTest.</li>
+  <li>If any assertion fails, Maven exits with a non-zero code, the stage fails, and Jenkins marks the build
+  FAILURE. That is the core of CI: a red build for a red test.</li>
+  <li>Build #7 output: <code>Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 35.25 s</code>.</li>
+</ul>
+
+<h3>Stage 5 — Extent Report Check</h3>
+<pre>sh '''
+    set -eu
+    echo "===== CHECKING EXTENT REPORT ====="
+    if [ -f selenium-framework/reports/ExtentReport.html ]; then
+        echo "Extent Report generated successfully."
+        ls -lh selenium-framework/reports/ExtentReport.html
+    else
+        echo "ERROR: Extent Report not found."
+        exit 1
+    fi
+    echo "===== TESTNG RESULTS ====="
+    ls -lh selenium-framework/target/surefire-reports/
+'''</pre>
+<p>This stage is a guard. A pipeline could "pass" tests but lose the report; then the evidence for the
+examiner would be missing. The <code>exit 1</code> makes a missing report a real failure. It also lists the
+surefire folder, so the console shows which XML files exist.</p>
+
+<h3>Stage 6 — Cypress TC07</h3>
+<pre>when { expression { !params.SKIP_CYPRESS } }
+steps {
+  sh '''
+    set -eu
+    cd cypress
+    mkdir -p cypress/screenshots-jenkins
+    if [ ! -x node_modules/.bin/cypress ]; then
+        echo "ERROR: Cypress is not installed."
+        exit 1
+    fi
+    status=0
+    npx cypress run \
+        --spec cypress/e2e/product-search.cy.js \
+        --config screenshotsFolder=cypress/screenshots-jenkins,video=false \
+        > evidence/jenkins-cypress-run-log.txt 2>&1 || status=$?
+    cat evidence/jenkins-cypress-run-log.txt
+    exit $status
+  '''
+}</pre>
+<ul>
+  <li><code>when { expression { ... } }</code> skips the whole stage when the parameter is true.</li>
+  <li><code>cd cypress</code> because the Cypress project root is the <code>cypress</code> folder.</li>
+  <li><code>-x node_modules/.bin/cypress</code> checks the binary is executable, with a clear error message
+  instead of a confusing npx failure.</li>
+  <li><code>status=0 ... || status=$?</code> keeps the real exit code while still letting the log be printed.
+  <code>exit $status</code> then fails the stage properly. Without this, piping to a file could hide the
+  failure.</li>
+  <li><code>screenshotsFolder=cypress/screenshots-jenkins</code> keeps the Phase 6 screenshots untouched.</li>
+  <li><b>Important fix:</b> Build #6 failed here with "Can't run because no spec files were found", because
+  the spec path was <code>e2e/product-search.cy.js</code> relative to the Cypress root. The correct path is
+  <code>cypress/e2e/product-search.cy.js</code>, which Build #7 used, giving <code>1 passing (6s)</code>.</li>
+</ul>
+
+<h3>Stage 7 — JMeter Performance Tests (skipped in Build #7)</h3>
+<pre>when { expression { params.RUN_JMETER } }
+sh '''
+    if ! command -v jmeter >/dev/null 2>&1; then
+        echo "ERROR: JMeter command not found."; exit 1
+    fi
+    mkdir -p jmeter/results jmeter/reports
+    plans=$(find . -type f -name '*.jmx' \
+        -not -path './cypress/node_modules/*' -not -path './.git/*')
+    for plan in $plans; do
+        name=$(basename "$plan" .jmx)
+        jmeter -n -t "$plan" -l "jmeter/results/${name}.jtl" \
+               -e -o "jmeter/reports/${name}" \
+               -Jusers="${JMETER_USERS}" -Jloops="${JMETER_LOOPS}"
+    done
+'''</pre>
+<ul>
+  <li><code>find</code> discovers all three plans automatically, so a new <code>.jmx</code> file is picked up
+  with no script change.</li>
+  <li><code>-n</code> = no GUI, <code>-t</code> = plan, <code>-l</code> = result file, <code>-e -o</code> =
+  HTML dashboard folder.</li>
+  <li>The stage is off by default so the shared public API does not receive repeated load.</li>
+  <li><b>Real limitation:</b> the JMX files read <code>${__P(threads,20)}</code> and
+  <code>${__P(loops,5)}</code>, but this script passes <code>-Jusers</code> and <code>-Jloops</code>. The
+  loop count works; the user count property name does not match, so a Jenkins JMeter run would still use 20
+  users. In addition, <code>-o</code> needs an empty folder and <code>-l</code> must not already contain an
+  old JTL. Both points must be fixed before relying on stage 7.</li>
+</ul>
+
+<h3>Post actions — always</h3>
+<pre>post {
+  always {
+    junit(testResults: 'selenium-framework/target/surefire-reports/*.xml',
+          allowEmptyResults: true)
+
+    publishHTML(target: [reportName: 'ShopSmart Extent Report',
+                         reportDir: 'selenium-framework/reports',
+                         reportFiles: 'ExtentReport.html',
+                         keepAll: true, alwaysLinkToLastBuild: true,
+                         allowMissing: true])
+
+    archiveArtifacts(artifacts: '''
+        selenium-framework/reports/**/*.html,
+        selenium-framework/reports/**/*.png,
+        selenium-framework/target/surefire-reports/*.xml,
+        cypress/evidence/**/*.txt,
+        cypress/cypress/screenshots-jenkins/**/*.png,
+        jmeter/results/**/*,
+        jmeter/reports/**/*
+    ''', allowEmptyArchive: true, fingerprint: true)
+
+    sh '''
+      if [ -f .shopsmart-server.pid ]; then
+          SERVER_PID=$(cat .shopsmart-server.pid)
+          kill "$SERVER_PID" 2>/dev/null || true
+          rm -f .shopsmart-server.pid
+          echo "ShopSmart server stopped."
+      else
+          echo "No Jenkins-started server to stop."
+      fi
+    '''
+  }
+  success { echo 'SHOPSMART STQA PIPELINE COMPLETED SUCCESSFULLY!' }
+  failure { echo 'SHOPSMART STQA PIPELINE FAILED. CHECK CONSOLE OUTPUT.' }
+}</pre>
+<ul>
+  <li><code>always</code> runs even after a failure, so reports are never lost. That is why builds 5 and 6
+  still published their Extent report.</li>
+  <li><code>junit</code> parses the XML and creates the Test Result page and the trend graph.
+  <code>allowEmptyResults</code> stops a build from failing twice when no XML exists.</li>
+  <li><code>publishHTML</code> copies the Extent folder into the build and adds a left-menu link.
+  <code>keepAll</code> keeps the report for every build.</li>
+  <li><code>archiveArtifacts</code> saves the evidence files with the build, and
+  <code>fingerprint</code> records checksums so you can see which build produced which file.</li>
+  <li>The cleanup step is deliberately narrow: it reads one PID file, checks the process exists, kills only
+  that PID, and deletes the file. It never uses <code>pkill python</code>, which could kill the user's own
+  server.</li>
+  <li><code>success</code> and <code>failure</code> print a clear last line, so the end of the console output
+  answers "did it pass?" at a glance.</li>
+</ul>
+
+<h2>4.4 Build #7 — what happened, minute by minute</h2>
+<table>
+  <tr><th>Time / value</th><th>Event in the console log</th></tr>
+  <tr><td>Started by user <i>Aavani P</i></td><td>Manual "Build with Parameters", defaults kept</td></tr>
+  <tr><td>Workspace</td><td><code>Running in /Users/aavani/Desktop/external assignment /stlc project</code></td></tr>
+  <tr><td>Stage 1</td><td>Java 21.0.13, Maven 3.10.0, Node v25.9.0, npm 11.12.1; all required files found</td></tr>
+  <tr><td>Stage 2</td><td><code>[INFO] BUILD SUCCESS</code> after <code>clean test-compile</code></td></tr>
+  <tr><td>Stage 3</td><td>Server ready on <code>127.0.0.1:8000</code>, PID saved</td></tr>
+  <tr><td>Stage 4</td><td><code>=== Suite Finished ... Passed: 6 | Failed: 0 | Skipped: 0 ===</code>, 35.25 s</td></tr>
+  <tr><td>Stage 5</td><td>Extent report found and listed, surefire XML listed</td></tr>
+  <tr><td>Stage 6</td><td><code>1 passing (6s)</code>; both TC07 screenshots written</td></tr>
+  <tr><td>Stage 7</td><td><code>Stage "7. JMeter Performance Tests" skipped due to when conditional</code></td></tr>
+  <tr><td>Post</td><td>JUnit published, Extent published, artifacts archived, server stopped</td></tr>
+  <tr><td>End</td><td><code>SHOPSMART STQA PIPELINE COMPLETED SUCCESSFULLY!</code> and <code>Finished: SUCCESS</code></td></tr>
+  <tr><td>Duration</td><td>80,794 ms</td></tr>
+</table>
+
+<h3>Why was Build #7 successful?</h3>
+<p>Because every executed stage exited with code 0:</p>
+<ol>
+  <li>The environment had Java 21, Maven, Node and npm on <code>PATH</code>.</li>
+  <li>The code compiled.</li>
+  <li>The static server answered HTTP 200 on port 8000.</li>
+  <li>All six assertions groups passed, so Maven returned 0.</li>
+  <li>The Extent report existed.</li>
+  <li>The Cypress spec path was correct, so Cypress returned 0.</li>
+  <li>JMeter was skipped by design, and a skipped stage does not fail a build.</li>
+</ol>
+
+<h3>What does SUCCESS mean — and what does it not mean?</h3>
+<p><b>It means:</b> the pipeline ran to the end and no executed stage failed. Reports were produced and
+archived.</p>
+<p><b>It does not mean:</b> the application is bug-free. The four defects in the defect report are still Open.
+JMeter did not run. Headless was not actually enabled. SUCCESS describes the pipeline run, not the product.</p>
+
+<h3>What does the console output show?</h3>
+<p>It shows every command Jenkins ran, with the output of each: environment versions, Maven's own log,
+TestNG's per-test log lines, the Extent report path, the Cypress run log, the publish steps, the cleanup and
+the final result. It is the first place to look when a build fails, because the failing command and its error
+are printed there.</p>
+
+<h3>What does "Keep this build forever" do?</h3>
+<p>Jenkins normally rotates old builds (the build-discarder keeps only the last N). The "Keep this build
+forever" flag (<code>keepLog = true</code>) stops the rotation for that build: its log, test results and
+artifacts stay available.</p>
+
+<h3>Why did we preserve Build #7?</h3>
+<ul>
+  <li>It is the proof that the pipeline works, with a permanent build number and URL.</li>
+  <li>It is the build you open during the viva: stage view, Test Result, Extent report, artifacts.</li>
+  <li>If later builds fail or the project is cleaned, Build #7's evidence remains.</li>
+</ul>
+
+<h2>4.5 Builds #1 to #6 — the real path to success</h2>
+<table>
+  <tr><th>Build</th><th>Result</th><th>Duration</th><th>What went wrong</th><th>Fix</th></tr>
+  <tr><td>#1</td><td>FAILURE</td><td>0.8 s</td><td>Groovy compile error in the pipeline script (<code>MultipleCompilationErrorsException</code>)</td><td>Correct the script syntax</td></tr>
+  <tr><td>#2</td><td>FAILURE</td><td>0.03 s</td><td>Same Groovy compile error</td><td>Correct the script syntax</td></tr>
+  <tr><td>#3</td><td>FAILURE</td><td>13.4 s</td><td><code>node: command not found</code>, <code>npm: command not found</code>, then <code>release version 25 not supported</code></td><td>Add the nvm Node path to <code>PATH</code>; pin <code>JAVA_HOME</code> to Temurin 21</td></tr>
+  <tr><td>#4</td><td>FAILURE</td><td>0.2 s</td><td>Groovy/CPS error while Jenkins converted the script (<code>MissingMethodException: ...assign()</code>)</td><td>Simplify the script so the CPS transformer accepts it</td></tr>
+  <tr><td>#5</td><td>FAILURE</td><td>10.5 s</td><td>An early step exited with code 1; the build stopped before the test suite ran</td><td>Fix the failing command; reports still published by <code>post { always }</code></td></tr>
+  <tr><td>#6</td><td>FAILURE</td><td>55.9 s</td><td>All 6 Selenium tests passed, but Cypress said "Can't run because no spec files were found" — wrong spec path</td><td>Use <code>--spec cypress/e2e/product-search.cy.js</code></td></tr>
+  <tr><td><b>#7</b></td><td><b>SUCCESS</b></td><td><b>80.8 s</b></td><td>—</td><td>—</td></tr>
+</table>
+<p>This history is valuable in a viva. It shows real debugging: a syntax error, a missing tool on
+<code>PATH</code>, a wrong JDK, a Groovy/CPS problem, a failing command, and a wrong test path. A pipeline
+that "worked the first time" usually means it was never really run.</p>
+
+<h2>4.6 The Jenkinsfile in the repository vs the job script</h2>
+<p>These are not identical, and you should know the difference:</p>
+<table>
+  <tr><th></th><th>Job script (ran Build #7)</th><th><code>Jenkinsfile</code> in the repo</th></tr>
+  <tr><td>Where it lives</td><td>Inside the Jenkins job ("Pipeline script")</td><td>Project root, ready for SCM</td></tr>
+  <tr><td>Options block</td><td>None</td><td><code>skipDefaultCheckout</code>, <code>timestamps</code>, <code>buildDiscarder(10)</code>, <code>timeout(45 min)</code>, <code>disableConcurrentBuilds</code></td></tr>
+  <tr><td>JDK</td><td>Temurin 21</td><td>Temurin 25 path</td></tr>
+  <tr><td>Headless</td><td>Not passed to Maven</td><td><code>-Dheadless=${params.HEADLESS}</code></td></tr>
+  <tr><td>PID file</td><td><code>.shopsmart-server.pid</code></td><td><code>.jenkins/shopsmart-server.pid</code></td></tr>
+  <tr><td>JMeter</td><td><code>find</code> + <code>-Jusers</code>, reports to <code>jmeter/reports</code></td><td>Fixed 3-plan loop + <code>-Jthreads</code>, results in <code>jmeter/results/jenkins</code>, 3 HTML reports published</td></tr>
+  <tr><td>Last line</td><td>"SHOPSMART STQA PIPELINE COMPLETED SUCCESSFULLY!"</td><td>"PIPELINE RESULT: SUCCESS / FAILURE"</td></tr>
+</table>
+<p>If the examiner opens the repo file, say: "The running job stores the script inline because there is no git
+commit yet. The repository copy is the hardened version for 'Pipeline script from SCM', with a timeout,
+build rotation, pinned JDK and parameterised headless." That is accurate and shows understanding.</p>
+
+<div class="box">
+  <div class="t">Limitations to state honestly</div>
+  <ol>
+    <li>No git commit or remote, so the job runs the working folder, not a cloned repository.</li>
+    <li>The <code>HEADLESS</code> parameter is defined but not used by the executed script.</li>
+    <li>JMeter stage was skipped in Build #7; its <code>-Jusers</code> property does not match the JMX
+    <code>threads</code> property, and <code>-o</code>/<code>-l</code> need clean folders.</li>
+    <li>Only one failure path (Cypress in #6) was really seen; the other fixes were proven by later success.</li>
+    <li>The pipeline runs on the built-in node on a personal Mac, not on a dedicated CI server.</li>
+    <li>No deployment stage: there is nothing to deploy to.</li>
+  </ol>
+</div>
+<h1 class="part">Part 5 — Extent Report</h1>
+
+<h2>5.1 What is Extent Report?</h2>
+<p>Extent Reports is a free Java library that turns test results into a single, self-contained HTML dashboard.
+Instead of reading hundreds of console lines, the examiner opens one file and sees: total tests, passed,
+failed, skipped, pass percentage, time taken, categories, and the failure details with screenshots.</p>
+
+<h2>5.2 Why is it used?</h2>
+<ul>
+  <li>TestNG's own report is functional but plain. Extent is readable and looks professional.</li>
+  <li>It is one file: no server, no database, no internet needed to open it.</li>
+  <li>It embeds failure screenshots as Base64, so evidence cannot get separated from the result.</li>
+  <li>It records environment details (browser, URL, OS, Java version), which a tester needs when reporting a bug.</li>
+  <li>Jenkins can publish it as a permanent link on the build page.</li>
+</ul>
+
+<h2>5.3 How is it generated in our project?</h2>
+<ol>
+  <li><code>ExtentManager.createInstance()</code> creates one <code>ExtentSparkReporter</code> that writes to
+  <code>reports/ExtentReport.html</code>.</li>
+  <li>The reporter is configured: theme STANDARD, document title "ShopSmart STQA Automation Report", report
+  name "ShopSmart Selenium Automation Suite", UTF-8 encoding, timeline enabled.</li>
+  <li>System information is attached once: project, application URL, browser, headless flag, OS, Java version
+  and "Executed By: ShopSmart QA".</li>
+  <li><code>TestListener.onTestStart</code> creates one node per test and sets the category to the class name.</li>
+  <li><code>onTestSuccess</code>, <code>onTestFailure</code> and <code>onTestSkipped</code> write the final
+  status, duration and (on failure) the exception, stack trace and screenshot.</li>
+  <li><code>onFinish</code> adds the suite summary and calls <code>flush()</code>, which writes the HTML file
+  to disk. Without <code>flush()</code> the file stays empty — a very common student mistake.</li>
+</ol>
+<pre>public static synchronized void flush() {
+    if (extentReports == null) { LOGGER.warn("...nothing to flush"); return; }
+    extentReports.flush();     // writes the HTML to reports/ExtentReport.html
+}</pre>
+
+<h2>5.4 How does Jenkins publish it?</h2>
+<pre>publishHTML(target: [
+    reportName: 'ShopSmart Extent Report',
+    reportDir: 'selenium-framework/reports',
+    reportFiles: 'ExtentReport.html',
+    keepAll: true,
+    alwaysLinkToLastBuild: true,
+    allowMissing: true
+])</pre>
+<p>The HTML Publisher plugin copies the whole <code>reports</code> folder into the build and adds a link in the
+left menu of the build page. In Build #7 the link opens the archived copy, so the report stays available even
+if the workspace is cleaned later.</p>
+
+<h2>5.5 What information does the report contain?</h2>
+<table>
+  <tr><th>Section</th><th>Content in our report</th></tr>
+  <tr><td>Dashboard</td><td>Pass / fail / skip counts, pass percentage, donut chart</td></tr>
+  <tr><td>System information</td><td>Project, AUT URL, browser, headless, OS, Java version, executor, suite name, totals</td></tr>
+  <tr><td>Categories</td><td>LoginTest, ProductTest, CartTest</td></tr>
+  <tr><td>Test list</td><td>One row per test with name, description, duration, status, category</td></tr>
+  <tr><td>Test detail</td><td>Log entries, parameters, failure exception and stack trace, embedded screenshot</td></tr>
+  <tr><td>Timeline</td><td>Order of execution on a time axis</td></tr>
+</table>
+
+<h2>5.6 Passed, failed and skipped</h2>
+<table>
+  <tr><th>Status</th><th>Meaning</th><th>Colour</th></tr>
+  <tr><td>Passed</td><td>Every assertion in the test was true</td><td>Green</td></tr>
+  <tr><td>Failed</td><td>At least one assertion was false, or an exception was thrown</td><td>Red</td></tr>
+  <tr><td>Skipped</td><td>The test did not run: a dependency failed, or it was disabled</td><td>Amber</td></tr>
+</table>
+
+<h2>5.7 Our actual report</h2>
+<table>
+  <tr><th>Metric</th><th>Value</th></tr>
+  <tr><td>Total tests</td><td><b>6</b></td></tr>
+  <tr><td>Passed</td><td><b>6</b></td></tr>
+  <tr><td>Failed</td><td><b>0</b></td></tr>
+  <tr><td>Skipped</td><td><b>0</b></td></tr>
+  <tr><td>Pass rate</td><td><b>100 %</b></td></tr>
+  <tr><td>Report file</td><td><code>selenium-framework/reports/ExtentReport.html</code> (about 24 KB)</td></tr>
+  <tr><td>Run inside Jenkins</td><td>Build #7, suite duration 35.25 s</td></tr>
+</table>
+
+<h3>The six tests and their categories</h3>
+<table>
+  <tr><th>Category</th><th>Test</th><th>Description shown in the report</th><th>Time</th><th>Status</th></tr>
+  <tr><td rowspan="2">LoginTest</td><td>tc01_validLogin</td><td>TC01 – Valid login with DummyJSON demo credentials navigates to profile</td><td>2.375 s</td><td>Pass</td></tr>
+  <tr><td>tc02_invalidLogin</td><td>TC02 – Invalid login displays error message and stays on login page</td><td>1.483 s</td><td>Pass</td></tr>
+  <tr><td rowspan="3">ProductTest</td><td>tc03_productLoading</td><td>TC03 – Products load on catalogue page with visible names and prices</td><td>1.511 s</td><td>Pass</td></tr>
+  <tr><td>tc04_productSearch</td><td>TC04 – Product search displays matching results and handles empty results</td><td>7.215 s</td><td>Pass</td></tr>
+  <tr><td>tc05_categoryFiltering</td><td>TC05 – Selecting a category filters displayed products to that category</td><td>2.590 s</td><td>Pass</td></tr>
+  <tr><td>CartTest</td><td>tc06_addToCart</td><td>TC06 – Selecting an in-stock product and adding to cart updates badge and cart page</td><td>2.332 s</td><td>Pass</td></tr>
+</table>
+<p>The three categories are not decorative. They mirror the page objects and the business areas: login
+(authentication), products (catalogue), cart (purchase). In the dashboard you can click "LoginTest" and see
+only the two login tests, which is exactly what a reviewer wants when one area fails.</p>
+
+<h2>5.8 How to interpret the report in a viva</h2>
+<ol>
+  <li>Open the dashboard and read the counts: <b>6 passed, 0 failed, 0 skipped, 100 %</b>.</li>
+  <li>Point at the system information: AUT <code>http://127.0.0.1:8000</code>, browser chrome, Java version,
+  OS. Say: "This is the exact environment of the run."</li>
+  <li>Open a test, for example <code>tc06_addToCart</code>. Read its description and duration; say which
+  assertions it made.</li>
+  <li>Use the Categories view to show grouping by area.</li>
+  <li>Explain the pass rate honestly: "100 % means the six automated scenarios passed. It does not mean the
+  application is bug-free — we found four separate defects outside these scenarios."</li>
+  <li>Show the failure design: "If a test failed, this report would show the exception, the stack trace and an
+  embedded screenshot, because the listener captures before teardown."</li>
+</ol>
+<div class="hinglish">
+<b>Hinglish:</b> "Sir, ye Extent Report hai. Har test ka result ek hi HTML file me aata hai — kitne pass,
+kitne fail, kitna time laga, aur environment details. Agar test fail ho, to screenshot aur exception bhi isi
+file me embed ho jate hain. Is run me 6 tests pass hue, isliye 100% pass rate dikh raha hai."
+</div>
+
+<h1 class="part">Part 6 — Apache JMeter and performance testing</h1>
+
+<h2>6.1 What is Apache JMeter?</h2>
+<p>Apache JMeter is a free, open-source Java tool for <b>performance testing</b>. It sends many requests to a
+server, at the same time, and measures how fast and how reliably the server answers. It is mainly used for
+web and API testing, and it does not need a browser.</p>
+
+<h2>6.2 Why is it used?</h2>
+<ul>
+  <li>Functional tests prove a page works for <b>one</b> user. JMeter shows what happens for <b>20</b> users at
+  the same time.</li>
+  <li>It gives numbers: response time, throughput, error percentage. Numbers support decisions.</li>
+  <li>It can assert on the response, so a slow or wrong answer is recorded as a failed sample.</li>
+  <li>It produces HTML dashboards that are easy to show in a viva.</li>
+</ul>
+
+<h2>6.3 Performance testing terms</h2>
+<table>
+  <tr><th>Term</th><th>Meaning</th></tr>
+  <tr><td>Performance testing</td><td>Checking speed, stability and resource use of a system</td></tr>
+  <tr><td>Load testing</td><td>Testing at the expected or a moderate load (our 20 users)</td></tr>
+  <tr><td>Stress testing</td><td>Increasing load until the system breaks, to find the limit</td></tr>
+  <tr><td>Spike testing</td><td>A sudden, very large increase in load for a short time</td></tr>
+  <tr><td>Soak / endurance testing</td><td>Running a normal load for a long time to find memory leaks</td></tr>
+</table>
+<p>Our project does <b>load testing</b>. It does not do stress, spike or soak testing. Do not claim them.</p>
+
+<h2>6.4 JMeter building blocks</h2>
+<table>
+  <tr><th>Element</th><th>What it does</th><th>Our value</th></tr>
+  <tr><td>Test Plan</td><td>The container of the whole test</td><td>One plan per endpoint: product, search, login</td></tr>
+  <tr><td>Thread Group</td><td>The group of simulated users</td><td>"Users 20 / Ramp 10s / Loops 5"</td></tr>
+  <tr><td>Threads (users)</td><td>Number of virtual users</td><td>20</td></tr>
+  <tr><td>Ramp-up period</td><td>Time to start all users, in seconds</td><td>10 s → one new user every 0.5 s</td></tr>
+  <tr><td>Loop count</td><td>How many times each user repeats</td><td>5</td></tr>
+  <tr><td>Sampler</td><td>The actual request</td><td><code>GET /products</code>, <code>GET /products/search?q=phone</code>, <code>POST /auth/login</code></td></tr>
+  <tr><td>Config element</td><td>Shared settings for samplers</td><td>HTTP Request Defaults (host, protocol, timeouts), Header Manager</td></tr>
+  <tr><td>Assertion</td><td>A check on the response</td><td>HTTP 200, body contains <code>"products"</code> / <code>"accessToken"</code></td></tr>
+  <tr><td>Listener</td><td>Collects and displays results</td><td>Summary Report, Aggregate Report, View Results Tree (disabled)</td></tr>
+</table>
+
+<h2>6.5 What the numbers mean</h2>
+<table>
+  <tr><th>Metric</th><th>Meaning</th><th>Good value</th></tr>
+  <tr><td>Response time / sample time (ms)</td><td>Time from request to full response</td><td>Lower is better</td></tr>
+  <tr><td>Average</td><td>Mean response time of all samples</td><td>depends on the API</td></tr>
+  <tr><td>Median (50th percentile)</td><td>Half of the requests were faster than this</td><td>Better than average when there are outliers</td></tr>
+  <tr><td>90th / 95th / 99th percentile</td><td>90 / 95 / 99 % of requests were faster than this</td><td>Shows the slow tail</td></tr>
+  <tr><td>Throughput</td><td>Requests completed per second</td><td>Higher is better</td></tr>
+  <tr><td>Error %</td><td>Failed samples / total samples</td><td>0 % is ideal</td></tr>
+</table>
+
+<h2>6.6 Our actual JMeter plans</h2>
+<p>Three separate plans, one per endpoint:</p>
+<table>
+  <tr><th>#</th><th>Plan file</th><th>Request</th><th>Assertions</th></tr>
+  <tr><td>1</td><td><code>product-load-test.jmx</code></td><td><code>GET https://dummyjson.com/products</code></td><td>200; body has <code>"products"</code>; body has <code>"total"</code></td></tr>
+  <tr><td>2</td><td><code>search-load-test.jmx</code></td><td><code>GET /products/search?q=phone</code></td><td>200; body has <code>"products"</code>; body has <code>"total"</code></td></tr>
+  <tr><td>3</td><td><code>login-load-test.jmx</code></td><td><code>POST /auth/login</code> with <code>emilys</code> / <code>emilyspass</code></td><td>200; body has <code>"accessToken"</code>; body has <code>"username":"emilys"</code></td></tr>
+</table>
+<p>Shared settings: host <code>dummyjson.com</code>, protocol HTTPS, HttpClient4, connect timeout 10 s,
+response timeout 20 s, headers <code>Accept: application/json</code> and a ShopSmart user agent; the login
+plan adds <code>Content-Type: application/json</code>. On a sample error the Thread Group continues, so one
+failure does not stop the whole run.</p>
+<p>Load: <b>20 users × 5 loops = 100 requests per plan</b>, 300 requests in total, with a 10-second ramp-up.
+The thread and loop values are now written as <code>${__P(threads,20)}</code> and
+<code>${__P(loops,5)}</code>, so a manual run keeps 100 samples, while a small CI run can override them.</p>
+
+<h2>6.7 Actual results (real numbers, 11 December 2026)</h2>
+<table>
+  <tr><th>Plan</th><th>Samples</th><th>Errors</th><th>Error %</th><th>Average</th><th>Median</th><th>Min</th><th>Max</th><th>Throughput</th></tr>
+  <tr><td>1. Products</td><td>100</td><td>0</td><td>0.00 %</td><td>4098 ms</td><td>3334 ms</td><td>866 ms</td><td>17158 ms</td><td>2.58 /s</td></tr>
+  <tr><td>2. Search</td><td>100</td><td>1</td><td>1.00 %</td><td>4206 ms</td><td>3107 ms</td><td>928 ms</td><td>58276 ms</td><td>2.77 /s</td></tr>
+  <tr><td>3. Login</td><td>100</td><td>1</td><td>1.00 %</td><td>2878 ms</td><td>1447 ms</td><td>552 ms</td><td>42099 ms</td><td>6.77 /s</td></tr>
+</table>
+<table>
+  <tr><th>Plan</th><th>90th percentile</th><th>95th percentile</th><th>99th percentile</th></tr>
+  <tr><td>Products</td><td>8058 ms</td><td>9954 ms</td><td>14336 ms</td></tr>
+  <tr><td>Search</td><td>5960 ms</td><td>9555 ms</td><td>24249 ms</td></tr>
+  <tr><td>Login</td><td>5548 ms</td><td>9362 ms</td><td>11677 ms</td></tr>
+</table>
+
+<h3>What these numbers tell us</h3>
+<ul>
+  <li><b>99 of 100 correct in every plan.</b> The API handled the load.</li>
+  <li><b>The two failures are timeouts, not wrong answers.</b> Both were
+  <code>java.net.SocketTimeoutException: Read timed out</code> — one search sample at 58.2 s, one login sample
+  at 42.1 s. The 20-second response timeout is exceeded only by these two outliers.</li>
+  <li><b>The average is misleading.</b> Products average 4098 ms but the median is 3334 ms, so a few slow
+  samples pull the average up. This is why percentiles matter.</li>
+  <li><b>Login is the fastest</b> (6.77 requests/s, median 1447 ms); product listing is the heaviest response.</li>
+  <li><b>This is a public API on the internet.</b> Network conditions and other people's load affect the
+  numbers. These results describe DummyJSON at that moment, not the ShopSmart front end.</li>
+</ul>
+
+<h2>6.8 Did JMeter run inside Jenkins?</h2>
+<p><b>No.</b> Build #7 skipped stage 7 because <code>RUN_JMETER</code> defaults to false. The three plans were
+run from the terminal in Phase 7 and their results are in <code>jmeter/results/</code> and
+<code>jmeter/evidence/</code>. The pipeline can run them when you tick the box, but that path has not been
+executed yet — say so honestly. The default is false on purpose: DummyJSON is free and shared, so we avoid
+repeated unnecessary load.</p>
+
+<h2>6.9 Commands (Mac)</h2>
+<pre># one plan, headless, with an HTML dashboard
+jmeter -n -t jmeter/product-load-test.jmx \
+       -l jmeter/results/product-load-test.jtl \
+       -e -o jmeter/results/product-load-test-html
+
+# small override for a CI run
+jmeter -n -t jmeter/product-load-test.jmx \
+       -Jthreads=5 -Jloops=2 \
+       -l jmeter/results/ci-product.jtl \
+       -e -o jmeter/results/ci-product-html</pre>
+<p><code>-n</code> no GUI, <code>-t</code> test plan, <code>-l</code> result file, <code>-e</code> generate
+report, <code>-o</code> output folder. The output folder must be empty or absent.</p>
+
+<h1 class="part">Part 7 — Complete viva speaking script</h1>
+<p class="small">Speak slowly. The Hinglish lines are optional — use them when the examiner looks confused.</p>
+
+<h2>1. Greeting and introduction</h2>
+<div class="box">
+  <p>"Good morning sir / ma'am. My name is Aavani. My STQA project is <b>ShopSmart — E-Commerce Website
+  Testing</b>. It is Project 39, and it uses the DummyJSON API. May I show you the project?"</p>
+</div>
+
+<h2>2. Project overview</h2>
+<div class="box">
+  <p>"ShopSmart is an online store front end built with HTML, CSS and JavaScript. It has eight pages:
+  homepage, catalogue, product details, cart, checkout, login, profile and users. All data is live from
+  DummyJSON — 194 products and 208 users. The cart is saved in the browser, so it survives a refresh.</p>
+  <p>I tested this application through the full STQA cycle: requirements, test plan, manual testing, Selenium
+  automation, Cypress, Extent reporting, JMeter load testing, defect reporting, a traceability matrix, and
+  finally a Jenkins CI/CD pipeline."</p>
+</div>
+
+<h2>3. Project architecture</h2>
+<div class="box">
+  <p>"There are three layers. First, the browser pages. Second, the JavaScript modules — <code>api.js</code>
+  is the only place that calls the network; <code>cart.js</code> owns the cart; <code>products.js</code> owns
+  search and filters. Third, the DummyJSON API.</p>
+  <p>On the testing side, the Selenium framework follows the Page Object Model: one class per page, with
+  locators and actions. Tests only call readable methods like <code>openShop()</code> or
+  <code>addToCart()</code>. Jenkins runs Maven, Selenium, Cypress and optionally JMeter, then publishes the
+  reports."</p>
+</div>
+<div class="hinglish"><b>Hinglish:</b> "Website teen layer me hai — pages, JavaScript modules, aur DummyJSON
+API. Testing me Page Object Model use kiya, matlab har page ke liye ek class, jisme locators aur actions
+hote hain."</div>
+
+<h2>4. Testing approach</h2>
+<div class="box">
+  <p>"I used a risk-based approach. The critical journeys are login, browse, search, filter, add to cart and
+  checkout, so those got automation. Negative cases got equal attention: wrong password, no search results,
+  out of stock, and API failures.</p>
+  <p>I combined manual and automated testing. Manual testing found the four defects, because a human notices
+  an odd toast message. Automation protects the six main flows from regressions. Cypress covers the search
+  flow end to end with a live API cross-check. JMeter covers performance. Jenkins ties it together."</p>
+</div>
+
+<h2>5. Selenium automation explanation</h2>
+<div class="box">
+  <p>"The framework has eight main classes. <code>ConfigReader</code> reads the URL, browser and wait values,
+  and allows <code>-D</code> overrides. <code>DriverFactory</code> starts Chrome through WebDriverManager and
+  keeps the driver in a ThreadLocal. <code>BasePage</code> holds the explicit waits and the header actions.
+  Six page objects hold the locators. <code>BaseTest</code> opens a fresh browser for every test.
+  <code>TestListener</code> writes the Extent report and takes a screenshot on failure.</p>
+  <p>There are six tests. TC01 valid login checks the redirect and the name Emily Johnson. TC02 invalid login
+  checks the error message and that the URL stays on the login page. TC03 checks that products load with names
+  and prices. TC04 searches for 'phone' and then for a nonsense word to check the empty state. TC05 filters by
+  smartphones and opens a product to confirm its category. TC06 finds an in-stock product, adds it, and checks
+  the badge, the cart row and the total.</p>
+  <p>One important detail: instead of sleeping, the framework waits for <code>aria-busy</code> to become
+  false. That means 'the API call has finished', which is much more reliable."</p>
+</div>
+
+<h2>6. Jenkins pipeline explanation</h2>
+<div class="box">
+  <p>"The pipeline is a declarative Jenkins pipeline with seven stages, stored as a Pipeline script in the
+  job because the repository has no commit yet.</p>
+  <p>Stage 1 checks the environment and the required files. Stage 2 compiles with Maven. Stage 3 starts the
+  Python static server if port 8000 is not already answering. Stage 4 runs the TestNG suite. Stage 5 verifies
+  that the Extent report exists. Stage 6 runs Cypress TC07. Stage 7 runs JMeter and is optional.</p>
+  <p>The environment block is the most important fix in the whole pipeline. Jenkins does not read my shell
+  profile, so I had to pin <code>JAVA_HOME</code> to Temurin 21 and add the nvm Node path to
+  <code>PATH</code>. Before that, the build failed with <code>node: command not found</code> and
+  <code>release version 25 not supported</code>.</p>
+  <p>After the stages, the post block always publishes the JUnit results and the Extent report, archives the
+  logs and screenshots, and stops the server only if this build started it."</p>
+</div>
+<div class="hinglish"><b>Hinglish:</b> "Pipeline me saat stages hain. Sabse important fix environment block
+tha — Jenkins ko shell profile nahi milta, isliye Java 21 aur Node ka path manually dena pada. Usse pehle
+build fail ho raha tha."</div>
+
+<h2>7. Build #7 demonstration</h2>
+<div class="box">
+  <p>"This is Build number 7. It started at 6:52 in the morning and took about 81 seconds. Result:
+  <b>SUCCESS</b>.</p>
+  <p>If you look at the stage view, stages 1 to 6 are green and stage 7 is skipped because JMeter is optional
+  and I kept it off to avoid load on the public API.</p>
+  <p>Here is the Test Result page: six tests, zero failures. Here is the trend graph — all green. Here is the
+  'ShopSmart Extent Report' link. And here are the build artifacts: the Extent HTML, the surefire XML, the
+  Cypress log and the two Cypress screenshots.</p>
+  <p>I marked this build 'Keep this build forever', so this proof stays even when old builds are rotated."</p>
+  <p>Earlier builds failed, and that is useful history: builds 1 and 2 had Groovy syntax errors, build 3 had
+  a missing Node path and the wrong JDK, build 6 had a wrong Cypress spec path. Build 7 is the first clean
+  run after those fixes."</p>
+</div>
+
+<h2>8. Extent Report demonstration</h2>
+<div class="box">
+  <p>"This is the Extent report. Six tests, six passed, zero failed, zero skipped, so 100 percent.</p>
+  <p>At the top is the environment: the application URL, Chrome, the Java version, the OS. Below are the
+  categories — LoginTest with two tests, ProductTest with three, CartTest with one. If I open TC06, I can see
+  its description, its duration of about 2.3 seconds, and its log entries.</p>
+  <p>If a test failed, this same page would show the exception, the stack trace, and a screenshot embedded
+  inside the HTML, so the evidence cannot be lost."</p>
+</div>
+
+<h2>9. JMeter demonstration</h2>
+<div class="box">
+  <p>"These are the three JMeter plans. Each one has a Thread Group with 20 virtual users, a 10-second
+  ramp-up and 5 loops, so 100 requests per plan — 300 in total.</p>
+  <p>The product plan sent 100 requests with zero errors, average about 4.1 seconds. The search plan had one
+  error, a read timeout at 58 seconds. The login plan had one timeout too. So 99 out of 100 were correct in
+  every plan. The two errors are network timeouts on a public API, not wrong responses.</p>
+  <p>I also look at the median and the 90th percentile, because the average is pulled up by a few slow
+  samples. Login was the fastest at about 6.8 requests per second.</p>
+  <p>JMeter was not part of Build 7 — the stage is optional and I left it off. I ran it separately in
+  Phase 7."</p>
+</div>
+
+<h2>10. Final results</h2>
+<div class="box">
+  <p>"To summarise: six Selenium tests passed, one Cypress test passed, and the load tests gave 99 to 100
+  percent success with two timeouts. I found four defects: one Medium — an out-of-stock product can be added
+  to the cart — and three Low. All four are documented with steps, screenshots and root cause, and all are
+  still Open, because fixing them was out of scope for the testing phase.</p>
+  <p>All 24 requirements are traced in the RTM: seven fully covered, seven partially, ten not covered. The CI
+  pipeline runs the whole automated suite in one click and publishes the evidence."</p>
+</div>
+
+<h2>11. Conclusion</h2>
+<div class="box">
+  <p>"This project gave me the full QA experience: writing tests, automating them, reading results critically,
+  reporting defects honestly, and automating the run. My biggest learning is that a green build is not the
+  same as a good product. Build 7 is green, and I still have four open defects — that gap is exactly why
+  testing needs human judgement as well as automation.</p>
+  <p>Thank you. I am happy to answer questions."</p>
+</div>
+<div class="hinglish"><b>Hinglish:</b> "Sabse badi seekh ye hai — green build ka matlab bug-free app nahi
+hota. Build 7 pass hai, phir bhi char defects open hain. Isi gap ki wajah se manual testing aur automation
+dono zaroori hain."</div>
+<h1 class="part">Part 8 — Flowcharts and diagrams</h1>
+
+<h2>8.1 Complete project workflow</h2>
+<pre>
++--------------+     +-------------------+     +------------------+
+| Requirements |---->| Test plan + test  |---->| Manual testing   |
+| 24 REQ       |     | cases (TC01-TC24) |     | Chrome + DevTools|
++--------------+     +-------------------+     +--------+---------+
+                                                       |
+                                    +------------------+------------------+
+                                    |                                     |
+                            +-------v--------+                   +--------v--------+
+                            | Selenium +     |                   | Cypress TC07    |
+                            | TestNG TC01-06 |                   | search E2E      |
+                            +-------+--------+                   +--------+--------+
+                                    |                                     |
+                            +-------v--------+                            |
+                            | Extent Report  |                            |
+                            | 6 pass / 0 fail|                            |
+                            +-------+--------+                            |
+                                    |                                     |
+                                    +------------------+------------------+
+                                                       |
+                                              +--------v---------+
+                                              | JMeter 3 plans   |
+                                              | 100 req each     |
+                                              +--------+---------+
+                                                       |
+                        +------------------------------+-------------------+
+                        |                                                  |
+                +-------v--------+                                +--------v--------+
+                | Defect report  |                                | RTM 24 REQ      |
+                | 4 bugs, Open   |                                | 7F / 7P / 10N   |
+                +-------+--------+                                +--------+--------+
+                        |                                                  |
+                        +------------------------------+-------------------+
+                                                       |
+                                              +--------v---------+
+                                              | Jenkins pipeline |
+                                              | Build #7 SUCCESS |
+                                              +------------------+
+</pre>
+<p><b>Step by step.</b> Requirements define what must work. The test plan decides how to prove it. Manual
+testing explores and finds real behaviour. Selenium protects the six main flows. Cypress checks the search
+journey in a second tool, with an API cross-check. Extent makes the result readable. JMeter measures speed
+under load. The defect report records what is still wrong. The RTM proves which requirement has evidence.
+Jenkins repeats the automated part in one click.</p>
+
+<h2>8.2 Selenium automation flow</h2>
+<pre>
+ mvn test
+    |
+    v
++---------------------+     reads      +-----------------------+
+| Maven Surefire      |--------------->| testng.xml            |
++----------+----------+                | listener + 3 classes  |
+           |                           +-----------+-----------+
+           v                                       |
++---------------------+                            |
+| @BeforeMethod       |<---------------------------+
+| new Chrome + open   |
+| http://127.0.0.1:8000/index.html
++----------+----------+
+           |
+           v
++---------------------+     no      +----------------------+
+| find element with   |------------>| TimeoutException     |
+| explicit wait (30s) |             | -> test FAIL         |
++----------+----------+             +----------+-----------+
+           | yes                               |
+           v                                   |
++---------------------+                        |
+| click / type / read |                        |
++----------+----------+                        |
+           |                                   |
+           v                                   |
++---------------------+    false    +----------v-----------+
+| Assertion true?     |------------>| onTestFailure:       |
++----------+----------+             | log + screenshot +   |
+           | true                   | Extent FAIL entry    |
+           v                        +----------+-----------+
++---------------------+                        |
+| onTestSuccess:      |                        |
+| Extent PASS entry   |                        |
++----------+----------+                        |
+           +----------------+------------------+
+                            v
+                 +----------------------+
+                 | @AfterMethod         |
+                 | driver.quit()        |
+                 +----------+-----------+
+                            v
+                 +----------------------+
+                 | onFinish: flush()    |
+                 | ExtentReport.html    |
+                 +----------------------+
+</pre>
+
+<h2>8.3 Jenkins pipeline execution</h2>
+<pre>
+ Build with Parameters
+ (PROJECT_DIR, HEADLESS, SKIP_CYPRESS, RUN_JMETER, users, loops)
+          |
+          v
+ +----------------------+   fail   +------------------+
+ | 1. Prepare Source    |--------->| build FAILURE    |
+ | versions + files     |          | (post always run)|
+ +----------+-----------+          +------------------+
+            v
+ +----------------------+   fail
+ | 2. Maven Build       |--------->  ...
+ | clean test-compile   |
+ +----------+-----------+
+            v
+ +----------------------+
+ | 3. Start Server      |  reuse :8000 if already up
+ | python3 http.server  |  else start + save PID
+ +----------+-----------+
+            v
+ +----------------------+   fail
+ | 4. Selenium TestNG   |--------->  ...
+ | mvn -B test          |
+ +----------+-----------+
+            v
+ +----------------------+   fail
+ | 5. Extent Report     |
+ | file must exist      |
+ +----------+-----------+
+            v
+ +----------------------+   fail
+ | 6. Cypress TC07      |--------->  ...
+ | SKIP_CYPRESS? skip   |
+ +----------+-----------+
+            v
+ +----------------------+   RUN_JMETER=false -> SKIPPED
+ | 7. JMeter (optional) |
+ +----------+-----------+
+            v
+ +------------------------------------------+
+ | post { always }                          |
+ | junit + publishHTML + archiveArtifacts   |
+ | stop own server (PID)                    |
+ +---------------------+--------------------+
+                       v
+              SUCCESS or FAILURE
+</pre>
+
+<h2>8.4 Extent Report generation</h2>
+<pre>
+ TestNG starts the suite
+        |
+        v
+ TestListener.onStart  -->  ExtentManager.getInstance()
+        |                   creates ExtentSparkReporter
+        |                   reports/ExtentReport.html
+        v
+ onTestStart  -->  createTest(name, description)
+        |          assignCategory(className)
+        v
+ test body runs: assertions
+        |
+   +----+---------------------+
+   |                          |
+ pass                        fail
+   |                          |
+   v                          v
+ onTestSuccess             afterInvocation: ScreenshotUtil.capture
+ extentTest.pass(...)      onTestFailure: fail(exception)
+                              + stack trace (12 lines)
+                              + screenshot as Base64
+   |                          |
+   +------------+-------------+
+                v
+        onFinish: setSystemInfo(totals)
+                ExtentManager.flush()
+                |
+                v
+        reports/ExtentReport.html  (one file)
+                |
+                v
+        Jenkins publishHTML --> "ShopSmart Extent Report" link
+</pre>
+
+<h2>8.5 JMeter load testing</h2>
+<pre>
+ Start: jmeter -n -t plan.jmx -l result.jtl -e -o report/
+        |
+        v
+ Thread Group: 20 threads, ramp-up 10 s, loops 5
+        |
+        v
+ +--------------------------------------------------+
+ | for each of 100 iterations:                      |
+ |   HTTP Request Defaults (dummyjson.com, https)   |
+ |   Header Manager (Accept, User-Agent)            |
+ |   Sampler: GET /products  or  POST /auth/login   |
+ +----------------------+---------------------------+
+                        v
+              Response Assertions
+              (200, body contains field)
+                        |
+          +-------------+-------------+
+          |                           |
+        pass                        fail
+          |                           |
+          v                           v
+   sample success               sample marked failed
+   time recorded                (assertion or timeout)
+          |                           |
+          +-------------+-------------+
+                        v
+              Listeners collect data
+                        |
+                        v
+        .jtl result file + HTML dashboard
+        (APDEX, statistics, errors, charts)
+                        |
+                        v
+        Read: error %, average, median, 90th pct, throughput
+</pre>
+
+<h1 class="part">Part 9 — 70 viva questions with answers</h1>
+<p class="small">Answers are short on purpose: say two or three sentences, then stop. "Follow-up" shows what
+the examiner may ask next.</p>
+
+<h2>A. Basic software testing (Q1–Q10)</h2>
+
+<div class="qa"><div class="q">Q1. What is software testing?</div>
+<div class="a">It is the process of checking software against its requirements and finding differences between
+expected and actual behaviour. It gives information about quality; it does not prove the absence of bugs.</div></div>
+
+<div class="qa"><div class="q">Q2. Why is testing important?</div>
+<div class="a">Because a defect found before release is cheap to fix, and a defect found by a customer costs
+money and trust. Testing also protects old features when new code is added.</div></div>
+
+<div class="qa"><div class="q">Q3. What is the difference between a bug, a defect and a failure?</div>
+<div class="a">A mistake by a person is an error. The wrong code that results is a defect (bug). What the user
+sees when it runs is a failure. Example: <code>Number(stock) || 99</code> turns stock 0 into 99 (defect), so a
+user can buy an out-of-stock product (failure).</div></div>
+
+<div class="qa"><div class="q">Q4. What is the difference between verification and validation?</div>
+<div class="a">Verification asks "did we build the product right?" — reviews, code inspection, static checks.
+Validation asks "did we build the right product?" — running it and checking user needs. Our Selenium tests are
+validation.</div></div>
+
+<div class="qa"><div class="q">Q5. What is the difference between a test case and a test suite?</div>
+<div class="a">A test case is one check with steps and an expected result. A test suite is a group of test cases
+run together, for example our <code>testng.xml</code> suite with six tests.</div></div>
+
+<div class="qa"><div class="q">Q6. What is a test plan?</div>
+<div class="a">A document that defines scope, objectives, strategy, schedule, environment and exit criteria for
+testing. It answers "what will we test, how, and when do we stop?"</div></div>
+
+<div class="qa"><div class="q">Q7. What is regression testing?</div>
+<div class="a">Re-running existing tests after a change, to make sure nothing old broke. Our Selenium suite is
+exactly a regression pack: one command re-checks six flows.</div>
+<div class="f">Follow-up: why automate regression? Because it is repeated often and is boring for a human.</div></div>
+
+<div class="qa"><div class="q">Q8. What is smoke testing?</div>
+<div class="a">A quick, shallow check that the build is usable at all — "does the app open and can I log in?".
+TC03 (products load) works as a smoke check for our catalogue.</div></div>
+
+<div class="qa"><div class="q">Q9. What is the difference between functional and non-functional testing?</div>
+<div class="a">Functional testing checks what the system does (login works). Non-functional checks how well it
+does it (speed, load, security). Our Selenium tests are functional; JMeter is non-functional.</div></div>
+
+<div class="qa"><div class="q">Q10. What is a defect life cycle?</div>
+<div class="a">New → Assigned → Open → Fixed → Retest → Closed, with "Reopen" if the retest fails, and "Deferred"
+or "Rejected" as alternatives. Our four defects are at the Open stage.</div></div>
+
+<h2>B. Manual testing (Q11–Q17)</h2>
+
+<div class="qa"><div class="q">Q11. What is manual testing?</div>
+<div class="a">A human uses the application and compares actual behaviour with expected behaviour. It is best
+for exploration, usability and one-time checks.</div></div>
+
+<div class="qa"><div class="q">Q12. What did you test manually in this project?</div>
+<div class="a">Sorting, pagination, checkout validation, logout, responsive layouts, and every error state. The
+four defects were found manually and then reproduced with targeted probes.</div></div>
+
+<div class="qa"><div class="q">Q13. How did you test API failure behaviour?</div>
+<div class="a">With Chrome DevTools: Network → Offline, or block a specific DummyJSON URL, then reload or click.
+That produced the error panels, the stale count and BUG-002 and BUG-004.</div></div>
+
+<div class="qa"><div class="q">Q14. What is exploratory testing?</div>
+<div class="a">Simultaneous learning, test design and execution, without a fixed script. It finds bugs that
+scripted tests miss — our toast-message defect (BUG-004) is an example.</div></div>
+
+<div class="qa"><div class="q">Q15. What is the difference between positive and negative testing?</div>
+<div class="a">Positive testing uses valid data to check the happy path (correct login). Negative testing uses
+invalid data to check graceful handling (wrong password, empty search, zero stock).</div></div>
+
+<div class="qa"><div class="q">Q16. What is a precondition in a test case?</div>
+<div class="a">The state that must exist before the steps: "the site is running and the cart is empty". Without
+it, a pass or fail cannot be trusted.</div></div>
+
+<div class="qa"><div class="q">Q17. Why write manual test cases if you automate?</div>
+<div class="a">Because automation is expensive to write and maintain. Manual cases decide what matters, cover
+one-off and visual checks, and become the specification for automation.</div></div>
+
+<h2>C. Automation testing (Q18–Q24)</h2>
+
+<div class="qa"><div class="q">Q18. What is automation testing?</div>
+<div class="a">Using tools and code to run tests without a human. It is fast, repeatable and suitable for
+regression, but it cannot judge usability or "does this look right?".</div></div>
+
+<div class="qa"><div class="q">Q19. When should you NOT automate?</div>
+<div class="a">When the feature is new and changing daily, when the test is one-off, when it needs human
+judgement (visual design), or when the cost of the script is higher than the value.</div></div>
+
+<div class="qa"><div class="q">Q20. What is the difference between manual and automation testing?</div>
+<div class="a">Manual: human executes, good for exploration, slow to repeat. Automation: tool executes, good for
+regression, fast but needs maintenance and cannot judge look and feel.</div></div>
+
+<div class="qa"><div class="q">Q21. What tools did you use for automation?</div>
+<div class="a">Selenium WebDriver with Java, TestNG and Maven for UI, Cypress for one end-to-end search flow,
+JMeter for load, and Jenkins for CI.</div></div>
+
+<div class="qa"><div class="q">Q22. What is a test automation framework?</div>
+<div class="a">A structured set of rules, libraries and helpers that makes tests easy to write and maintain:
+page objects, config reader, driver factory, listener, reporting. Our framework follows the Page Object Model.</div></div>
+
+<div class="qa"><div class="q">Q23. What is the Page Object Model?</div>
+<div class="a">A design pattern where each page has one class holding its locators and actions. Tests call
+methods, not locators, so a UI change is fixed in one place.</div>
+<div class="f">Follow-up: give an example. <code>ProductsPage.selectCategory("smartphones")</code> hides the CSS
+selector and the wait from the test.</div></div>
+
+<div class="qa"><div class="q">Q24. Why did you use two tools, Selenium and Cypress?</div>
+<div class="a">To compare them and to show the same flow from two angles. Selenium is multi-browser and
+Java-based; Cypress runs inside the browser and has very good automatic waiting. TC07 in Cypress also
+cross-checks the UI total against the live API total.</div></div>
+
+<h2>D. Selenium (Q25–Q33)</h2>
+
+<div class="qa"><div class="q">Q25. What is Selenium?</div>
+<div class="a">A free suite of tools for browser automation. The part we use is Selenium WebDriver, which sends
+commands to a real browser through a driver such as chromedriver.</div></div>
+
+<div class="qa"><div class="q">Q26. What is the difference between Selenium IDE, WebDriver and Grid?</div>
+<div class="a">IDE is a record-and-play browser plugin. WebDriver is the programming API. Grid runs tests in
+parallel on many machines. We use WebDriver only.</div></div>
+
+<div class="qa"><div class="q">Q27. How does WebDriver talk to the browser?</div>
+<div class="a">Through the W3C WebDriver protocol: Java sends HTTP requests with JSON to the driver process,
+and the driver controls the browser and returns the result. That is why a driver version must match the browser.</div></div>
+
+<div class="qa"><div class="q">Q28. What is WebDriverManager and why use it?</div>
+<div class="a">A library that downloads and configures the correct driver automatically. It removes the
+"ChromeDriver version does not match Chrome" failure after a browser update.</div></div>
+
+<div class="qa"><div class="q">Q29. Which locators did you use and why?</div>
+<div class="a">ID first (<code>#login-button</code>) because it is unique and fast, then CSS selector for lists
+(<code>.product-card[data-product-id]</code>) and for attribute values
+(<code>.chip[data-category='smartphones']</code>). XPath was used only while exploring.</div></div>
+
+<div class="qa"><div class="q">Q30. Which is faster, CSS or XPath?</div>
+<div class="a">CSS is generally faster in Chrome, and it is shorter to read. XPath is more powerful for text
+matching and parent navigation.</div></div>
+
+<div class="qa"><div class="q">Q31. What is the difference between implicit, explicit and fluent wait?</div>
+<div class="a">Implicit is a global poll while finding elements. Explicit waits for one named condition with a
+timeout. Fluent is an explicit wait with a custom polling interval and ignored exceptions. We use implicit 5 s
+and explicit 30 s.</div></div>
+
+<div class="qa"><div class="q">Q32. Why is Thread.sleep bad?</div>
+<div class="a">It always waits the full time, even when the element is ready, so tests become slow and still
+flaky. A condition-based wait returns as soon as the condition is true.</div></div>
+
+<div class="qa"><div class="q">Q33. How do you handle a dynamic element?</div>
+<div class="a">Wait for a stable condition instead of a fixed time. In our catalogue we wait for
+<code>aria-busy="false"</code> on <code>#product-grid</code>, which means the fetch has finished.</div></div>
+
+<h2>E. Java concepts used (Q34–Q40)</h2>
+
+<div class="qa"><div class="q">Q34. Where is inheritance used in your framework?</div>
+<div class="a"><code>BasePage</code> is the parent of all page objects; <code>BaseTest</code> is the parent of
+all test classes. Shared waits and setup exist once.</div></div>
+
+<div class="qa"><div class="q">Q35. Where is an interface used?</div>
+<div class="a"><code>TestListener implements ITestListener, IInvokedMethodListener</code> from TestNG, and
+<code>ScreenshotUtil</code> uses the <code>TakesScreenshot</code> interface in a pattern match.</div></div>
+
+<div class="qa"><div class="q">Q36. What is the use of static?</div>
+<div class="a">Static members belong to the class, not an object: <code>ConfigReader</code> loads properties
+once, and <code>ExtentManager</code> keeps one shared report instance.</div></div>
+
+<div class="qa"><div class="q">Q37. What is ThreadLocal and why use it?</div>
+<div class="a">It gives each thread its own copy of a value. <code>DriverFactory</code> stores the WebDriver in
+a <code>ThreadLocal</code>, so parallel tests never share a browser.</div></div>
+
+<div class="qa"><div class="q">Q38. What is the difference between an exception and an assertion failure?</div>
+<div class="a">An exception means the code could not continue, for example <code>NoSuchElementException</code>
+or <code>TimeoutException</code>. An assertion failure means the code ran but the result was wrong. Both mark
+the test failed.</div></div>
+
+<div class="qa"><div class="q">Q39. What is the use of the finally block?</div>
+<div class="a">It runs whatever happens. <code>quitDriver()</code> calls <code>quit()</code> inside
+<code>finally</code> and clears the ThreadLocal, so a browser is never left open.</div></div>
+
+<div class="qa"><div class="q">Q40. What Java version and build tool do you use?</div>
+<div class="a">Java 21 (Temurin 21.0.13) and Maven 3.10.0. Maven resolves Selenium, TestNG, Extent, Log4j and
+WebDriverManager, compiles, and runs the suite through Surefire.</div></div>
+
+<h2>F. TestNG (Q41–Q46)</h2>
+
+<div class="qa"><div class="q">Q41. Why TestNG and not JUnit?</div>
+<div class="a">TestNG has suite XML, priorities, parameters, groups, listeners and easy parallel support, which
+suits a multi-class UI suite. JUnit 5 is also good; TestNG was chosen for its suite configuration.</div></div>
+
+<div class="qa"><div class="q">Q42. What is <code>testng.xml</code> used for?</div>
+<div class="a">It declares the suite, the listener, the <code>browser</code> parameter and the three test
+classes. Surefire reads it, so the run is controlled by XML, not by code.</div></div>
+
+<div class="qa"><div class="q">Q43. What is the difference between @BeforeMethod and @BeforeClass?</div>
+<div class="a"><code>@BeforeMethod</code> runs before every test method — we open a fresh browser each time.
+<code>@BeforeClass</code> runs once per class.</div></div>
+
+<div class="qa"><div class="q">Q44. What does <code>priority</code> do in @Test?</div>
+<div class="a">It sets execution order inside a class: lower number first. TC01 runs before TC02, and TC03,
+TC04, TC05 run in that order.</div></div>
+
+<div class="qa"><div class="q">Q45. What is a TestNG listener?</div>
+<div class="a">A class that receives test events (start, pass, fail, skip, finish). Our
+<code>TestListener</code> uses them for logging, Extent entries and failure screenshots.</div></div>
+
+<div class="qa"><div class="q">Q46. What is the difference between <code>Assert</code> and <code>SoftAssert</code>?</div>
+<div class="a"><code>Assert</code> stops the test at the first failure. <code>SoftAssert</code> collects all
+failures and reports them at the end. We use hard asserts because each test checks one flow.</div></div>
+
+<h2>G. Jenkins (Q47–Q53)</h2>
+
+<div class="qa"><div class="q">Q47. What is Jenkins?</div>
+<div class="a">An open-source automation server that runs jobs, records logs, publishes reports and reports a
+pass or fail status. Ours is Jenkins 2.580.3 on <code>127.0.0.1:8080</code>.</div></div>
+
+<div class="qa"><div class="q">Q48. What is a Jenkins job?</div>
+<div class="a">A configuration that Jenkins can run. Ours is <code>ShopSmart-STQA-Pipeline</code>, of type
+Pipeline, with the script stored inline.</div></div>
+
+<div class="qa"><div class="q">Q49. What is a Jenkins agent or node?</div>
+<div class="a">A machine that executes the pipeline. We use the built-in node on this Mac; a real team would use
+a separate agent so the controller stays free.</div></div>
+
+<div class="qa"><div class="q">Q50. What is a workspace?</div>
+<div class="a">The folder where a build runs. We override it with <code>customWorkspace</code> so the build runs
+directly in the project folder.</div></div>
+
+<div class="qa"><div class="q">Q51. What plugins does your job use?</div>
+<div class="a">Pipeline, Git, JUnit, HTML Publisher and Timestamper, plus Mailer which is installed by default.
+Git is installed but our job does not checkout from git.</div></div>
+
+<div class="qa"><div class="q">Q52. What is the difference between "Build now" and "Build with Parameters"?</div>
+<div class="a">"Build now" uses defaults. "Build with Parameters" lets you change values such as
+<code>RUN_JMETER</code> or <code>SKIP_CYPRESS</code> for that run.</div></div>
+
+<div class="qa"><div class="q">Q53. Where do you see why a build failed?</div>
+<div class="a">In the console output of that build: the failing command, its exit code and its error text, plus
+the red stage in the stage view.</div></div>
+
+<h2>H. CI/CD and pipelines (Q54–Q61)</h2>
+
+<div class="qa"><div class="q">Q54. What is CI?</div>
+<div class="a">Continuous Integration: every change is built and tested automatically and soon, so integration
+problems appear in minutes, not weeks.</div></div>
+
+<div class="qa"><div class="q">Q55. What is CD?</div>
+<div class="a">Continuous Delivery keeps every passing build ready to release. Continuous Deployment releases
+it automatically. We do Delivery-style archiving; there is no deployment.</div></div>
+
+<div class="qa"><div class="q">Q56. What is a pipeline?</div>
+<div class="a">An ordered set of stages that builds, tests and reports. In Jenkins a declarative pipeline is
+written inside <code>pipeline { }</code>.</div></div>
+
+<div class="qa"><div class="q">Q57. What is a Jenkinsfile?</div>
+<div class="a">A Groovy file that defines the pipeline, so the pipeline itself can be versioned. Our executed
+version is stored in the job; a hardened copy is also in the repository root.</div></div>
+
+<div class="qa"><div class="q">Q58. What is the difference between a stage and a step?</div>
+<div class="a">A stage is a named phase shown in the UI. A step is one action inside it, for example
+<code>sh 'mvn -B test'</code>.</div></div>
+
+<div class="qa"><div class="q">Q59. What is the <code>post</code> block?</div>
+<div class="a">Actions after the stages. <code>always</code> runs in every case; <code>success</code> and
+<code>failure</code> run conditionally. Ours publishes reports and stops only its own server.</div></div>
+
+<div class="qa"><div class="q">Q60. What is <code>when</code> in a stage?</div>
+<div class="a">A condition that decides whether the stage runs. Stage 6 uses
+<code>!params.SKIP_CYPRESS</code>, stage 7 uses <code>params.RUN_JMETER</code>.</div></div>
+
+<div class="qa"><div class="q">Q61. What happens if a stage fails?</div>
+<div class="a">Later stages are skipped, the build is marked FAILURE, and <code>post { always }</code> still
+publishes the reports collected so far. Builds 5 and 6 show exactly that.</div></div>
+
+<h2>I. Extent Reports (Q62–Q65)</h2>
+
+<div class="qa"><div class="q">Q62. What is Extent Report?</div>
+<div class="a">A Java reporting library that creates one HTML dashboard with pass, fail and skip counts,
+categories, durations, system information and failure screenshots.</div></div>
+
+<div class="qa"><div class="q">Q63. Why did you need <code>flush()</code>?</div>
+<div class="a">Because Extent keeps results in memory and writes the file only on <code>flush()</code>. Without
+it the HTML exists but is empty.</div></div>
+
+<div class="qa"><div class="q">Q64. How is a failure screenshot attached?</div>
+<div class="a">The listener captures a PNG before teardown, converts it to Base64 and embeds it in the report, so
+the image travels inside the HTML file.</div></div>
+
+<div class="qa"><div class="q">Q65. What is the pass rate in your report and what does it mean?</div>
+<div class="a">6 passed out of 6, so 100 %. It means the six automated scenarios passed — not that the
+application has no defects.</div></div>
+
+<h2>J. JMeter and performance (Q66–Q72)</h2>
+
+<div class="qa"><div class="q">Q66. What is JMeter?</div>
+<div class="a">A Java tool for load and performance testing. It simulates many users sending requests and
+records response times, throughput and errors. We use version 5.6.3.</div></div>
+
+<div class="qa"><div class="q">Q67. What is a Thread Group?</div>
+<div class="a">The container of simulated users. Ours has 20 threads, a 10-second ramp-up and 5 loops, giving
+100 requests per plan.</div></div>
+
+<div class="qa"><div class="q">Q68. What is ramp-up?</div>
+<div class="a">The time to start all users. With 20 users and 10 seconds, one new user starts every 0.5 second,
+which avoids an artificial spike.</div></div>
+
+<div class="qa"><div class="q">Q69. What is the difference between load testing and stress testing?</div>
+<div class="a">Load testing checks behaviour at an expected load. Stress testing pushes beyond the limit to find
+the breaking point. We did load testing only.</div></div>
+
+<div class="qa"><div class="q">Q70. What is throughput?</div>
+<div class="a">Requests completed per second. Our login plan reached about 6.77 per second; the product plan
+about 2.58 per second.</div></div>
+
+<div class="qa"><div class="q">Q71. Why is the median more useful than the average?</div>
+<div class="a">Because a few very slow samples pull the average up. Products average 4098 ms but the median is
+3334 ms, so half the users were faster than 3.3 seconds.</div></div>
+
+<div class="qa"><div class="q">Q72. Why did two requests fail in your JMeter run?</div>
+<div class="a">Both were <code>SocketTimeoutException: Read timed out</code> — a search sample at 58.2 s and a
+login sample at 42.1 s. The 20-second response timeout was exceeded because the public API was slow at that
+moment. The responses were not wrong; they arrived too late.</div></div>
+
+<h2>K. Project-specific (Q73–Q80)</h2>
+
+<div class="qa"><div class="q">Q73. Which defects did you find?</div>
+<div class="a">Four: out-of-stock products can be added and increased in the cart (Medium); a failed "Load more"
+clears the user list and recovery skips members 1–24; the old result count stays visible while a new search
+loads; and a category failure leaves no active chip with a wrong "showing all products" toast. All are Open.</div></div>
+
+<div class="qa"><div class="q">Q74. What is BUG-001's root cause?</div>
+<div class="a">In <code>js/cart.js</code>, <code>stockOf()</code> treats a stock of 0 as "unknown" and returns
+99, and <code>add()</code> stores <code>Number(product.stock) || MAX_QTY</code>. The card renderer also never
+checks stock, although the details page does.</div></div>
+
+<div class="qa"><div class="q">Q75. What is an RTM?</div>
+<div class="a">A Requirements Traceability Matrix maps each requirement to its test case, result and defect. We
+traced 24 requirements: 7 fully covered, 7 partially, 10 not covered.</div></div>
+
+<div class="qa"><div class="q">Q76. What is not covered by your tests?</div>
+<div class="a">Checkout, users page, logout and responsive layouts are not in the Selenium suite. There is no
+cross-browser run, no parallel run, and JMeter did not run inside Jenkins. The RTM lists these honestly.</div></div>
+
+<div class="qa"><div class="q">Q77. Why does your app use localStorage for the cart?</div>
+<div class="a">Because DummyJSON only simulates writes; it does not store a real cart. LocalStorage keeps the
+cart across page loads for the demo, and it makes the tests independent because each new browser starts empty.</div></div>
+
+<div class="qa"><div class="q">Q78. What would you improve next?</div>
+<div class="a">Fix the four defects and retest; add data-driven tests; run cross-browser and in parallel; add
+checkout and logout to the suite; fix the JMeter property mismatch and run stage 7 once in Jenkins; and commit
+the repository so the pipeline can use SCM checkout.</div></div>
+
+<div class="qa"><div class="q">Q79. What was the hardest problem?</div>
+<div class="a">Making Jenkins see the tools. Build 3 failed with <code>node: command not found</code> and
+<code>release version 25 not supported</code>, because Jenkins does not read the shell profile. Pinning
+<code>JAVA_HOME</code> and adding the nvm Node path to <code>PATH</code> fixed it.</div></div>
+
+<div class="qa"><div class="q">Q80. How do you know your application is working correctly?</div>
+<div class="a">Because 6 automated flows, 1 Cypress flow with an API cross-check, manual checks of sorting,
+checkout and error states, and 300 load samples all behaved as expected, and because the four known defects are
+documented rather than hidden.</div></div>
+<h1 class="part">Part 10 — Tricky questions</h1>
+
+<div class="qa"><div class="q">Why did you choose Selenium?</div>
+<div class="a">Because it drives a real browser, it is free, it supports Chrome, Firefox and Edge from the same
+code, and it works with Java, which is our course language. It also integrates with Maven, TestNG, Extent and
+Jenkins, so the whole chain is one ecosystem. Cypress was added as a second tool for one end-to-end flow, not
+as a replacement.</div></div>
+
+<div class="qa"><div class="q">Why did you use Jenkins?</div>
+<div class="a">To run the same build and test steps without a human, and to keep evidence: build number, console
+log, test trend, published Extent report and archived artifacts. Before Jenkins, every run depended on someone
+remembering the right command in the right folder.</div></div>
+
+<div class="qa"><div class="q">What is the difference between manual and automation testing?</div>
+<div class="a">Manual testing is a human executing tests: good for exploration, usability and new features.
+Automation is a tool executing tests: fast, repeatable, ideal for regression, but it cannot judge look and feel
+and it needs maintenance. In this project manual testing found the four defects; automation protects the six
+main flows.</div></div>
+
+<div class="qa"><div class="q">Functional vs non-functional testing?</div>
+<div class="a">Functional testing checks behaviour: can I log in, does search return results. Non-functional
+checks quality attributes: speed, load, security, usability. Selenium and Cypress are functional; JMeter is
+non-functional.</div></div>
+
+<div class="qa"><div class="q">Load testing vs stress testing?</div>
+<div class="a">Load testing keeps a realistic or moderate load and checks that response times stay acceptable.
+Stress testing increases load until the system fails, to find the limit. We used 20 users — load testing. We
+did not test the breaking point.</div></div>
+
+<div class="qa"><div class="q">What happens when a test fails?</div>
+<div class="a">The assertion throws, TestNG marks the test FAIL, <code>afterInvocation</code> captures a
+screenshot before teardown, the listener writes the exception and stack trace to the Extent report, Maven exits
+non-zero, Jenkins fails the stage and skips later stages, and <code>post { always }</code> still publishes and
+archives what exists.</div></div>
+
+<div class="qa"><div class="q">Test case vs test suite?</div>
+<div class="a">A test case is one check (TC06: add a product to the cart). A test suite is a collection run
+together (our <code>testng.xml</code> suite of six tests). A test plan is the document that describes the whole
+testing effort.</div></div>
+
+<div class="qa"><div class="q">How do you know your application is working correctly?</div>
+<div class="a">Because the expected results are written before the run, and the checks compare actual behaviour
+against them: URL redirects, element text, counts, totals, HTTP status codes and API totals. A green run means
+those checks passed; manual review covers what automation cannot see.</div></div>
+
+<div class="qa"><div class="q">What does 100 % pass rate mean?</div>
+<div class="a">It means every executed automated test passed: 6 of 6 in this build. It measures the suite, not
+the product.</div></div>
+
+<div class="qa"><div class="q">Does 100 % pass rate guarantee a bug-free application?</div>
+<div class="a">No. Our suite is green and four defects are still open. A pass rate only covers the scenarios
+that were written. Coverage, test design and exploratory testing decide what the number actually proves. This
+is the most important honest answer in the viva.</div></div>
+
+<div class="qa"><div class="q">What would you improve in this project?</div>
+<div class="a">Fix and retest the four defects; add checkout, logout and the users page to the suite; run
+Chrome, Firefox and Edge; enable parallel execution with the existing ThreadLocal driver; fix the JMeter
+property name and output folder so stage 7 runs reliably; commit the repository and switch the job to
+"Pipeline script from SCM"; and add a real backend so cart writes are not simulated.</div></div>
+
+<div class="qa"><div class="q">What challenges did you face?</div>
+<div class="a">Four real ones: intermittent <code>TimeoutException</code> in TC06, fixed by raising the explicit
+wait to 30 s and waiting on <code>aria-busy</code>; Jenkins not finding Node or the right JDK, fixed in the
+environment block; a Groovy/CPS script error, fixed by simplifying the pipeline; and a wrong Cypress spec path
+in build 6, fixed in build 7. Each challenge has a visible before-and-after build.</div></div>
+
+<div class="qa"><div class="q">If I change the ShopSmart HTML, what breaks?</div>
+<div class="a">Any locator that used the changed ID or class. Because of the Page Object Model, the fix is in one
+page class, not in every test. That is the practical value of POM.</div></div>
+
+<div class="qa"><div class="q">Can this pipeline run on another machine?</div>
+<div class="a">Not directly. It hard-codes the project path, the JDK path and the Node path. A portable version
+would use agent labels, tools configuration in Jenkins, and SCM checkout. Say this before the examiner finds
+it.</div></div>
+
+<h1 class="part">Part 11 — Last-minute revision</h1>
+
+<h2>11.1 One-page project summary</h2>
+<div class="box">
+  <p><b>Project:</b> ShopSmart — E-Commerce Website Testing (STQA Project 39), testing a HTML/CSS/JS storefront
+  that uses the live DummyJSON API.</p>
+  <p><b>Phases:</b> requirements → test plan → manual testing → Selenium/TestNG automation → Extent report →
+  Cypress → JMeter → defect report → RTM → Jenkins CI.</p>
+  <p><b>Framework:</b> Java 21, Maven, Selenium 4.27, TestNG 7.10.2, Page Object Model, WebDriverManager,
+  Log4j2, Extent 5.1.2.</p>
+  <p><b>Tests:</b> 6 Selenium (login ×2, products ×3, cart ×1) and 1 Cypress (TC07 search).</p>
+  <p><b>Load:</b> 3 JMeter plans, 20 users × 5 loops = 100 requests each, 300 total.</p>
+  <p><b>Results:</b> 6/6 Selenium pass, 1/1 Cypress pass, 100/99/99 JMeter successes, 4 open defects, 24
+  requirements traced (7 full, 7 partial, 10 none).</p>
+  <p><b>CI:</b> Jenkins 2.580.3, job <code>ShopSmart-STQA-Pipeline</code>, 7 stages, <b>Build #7 SUCCESS in
+  80.8 s</b>, kept forever.</p>
+</div>
+
+<h2>11.2 Important definitions (say them exactly)</h2>
+<table>
+  <tr><th>Term</th><th>Definition</th></tr>
+  <tr><td>Software testing</td><td>Checking software against requirements to find differences between expected and actual behaviour.</td></tr>
+  <tr><td>Defect</td><td>A flaw in the product that can cause a failure.</td></tr>
+  <tr><td>Test case</td><td>A set of steps, data and an expected result that checks one behaviour.</td></tr>
+  <tr><td>Regression testing</td><td>Re-running tests after a change to confirm nothing old broke.</td></tr>
+  <tr><td>Automation testing</td><td>Executing tests with tools and code instead of a human.</td></tr>
+  <tr><td>Page Object Model</td><td>A pattern with one class per page holding its locators and actions.</td></tr>
+  <tr><td>Locator</td><td>The address Selenium uses to find an element (id, CSS selector, XPath…).</td></tr>
+  <tr><td>Explicit wait</td><td>Waiting for a named condition with a timeout, e.g. visibility of an element.</td></tr>
+  <tr><td>Assertion</td><td>A check that must be true; otherwise the test fails.</td></tr>
+  <tr><td>CI</td><td>Continuous Integration: build and test every change automatically and soon.</td></tr>
+  <tr><td>Pipeline</td><td>An ordered set of stages that builds, tests and reports.</td></tr>
+  <tr><td>Jenkinsfile</td><td>A Groovy file containing the pipeline definition.</td></tr>
+  <tr><td>Artifact</td><td>A file Jenkins keeps with a build, e.g. a report or screenshot.</td></tr>
+  <tr><td>Load testing</td><td>Checking behaviour under an expected level of concurrent users.</td></tr>
+  <tr><td>Throughput</td><td>Requests completed per second.</td></tr>
+  <tr><td>Percentile</td><td>The value below which a given percentage of samples fall, e.g. the 90th percentile.</td></tr>
+</table>
+
+<h2>11.3 Six test cases — quick reference</h2>
+<table>
+  <tr><th>ID</th><th>Method</th><th>Checks</th><th>Key assertion</th><th>Time</th><th>Result</th></tr>
+  <tr><td>TC01</td><td>tc01_validLogin</td><td>Valid demo login</td><td>URL has profile.html; name = Emily Johnson</td><td>2.375 s</td><td>Pass</td></tr>
+  <tr><td>TC02</td><td>tc02_invalidLogin</td><td>Wrong credentials</td><td>Error shown; still on login.html</td><td>1.483 s</td><td>Pass</td></tr>
+  <tr><td>TC03</td><td>tc03_productLoading</td><td>Catalogue loads</td><td>Count &gt; 0; name and $ price on each card</td><td>1.511 s</td><td>Pass</td></tr>
+  <tr><td>TC04</td><td>tc04_productSearch</td><td>Search + empty state</td><td>Heading "Search results"; 0 cards for nonsense</td><td>7.215 s</td><td>Pass</td></tr>
+  <tr><td>TC05</td><td>tc05_categoryFiltering</td><td>Smartphones filter</td><td>URL + active chip + heading + product category</td><td>2.590 s</td><td>Pass</td></tr>
+  <tr><td>TC06</td><td>tc06_addToCart</td><td>Add in-stock product</td><td>Badge "1"; 1 row; title present; total ≠ $0.00</td><td>2.332 s</td><td>Pass</td></tr>
+</table>
+
+<h2>11.4 Pipeline stages — quick reference</h2>
+<table>
+  <tr><th>#</th><th>Stage</th><th>Command</th><th>Build #7</th></tr>
+  <tr><td>1</td><td>Prepare Source</td><td>java -version, mvn -version, node -v, npm -v, test -f</td><td>Pass</td></tr>
+  <tr><td>2</td><td>Maven Build</td><td><code>mvn -B -DskipTests clean test-compile</code></td><td>Pass</td></tr>
+  <tr><td>3</td><td>Start ShopSmart Server</td><td>curl check, else <code>python3 -m http.server 8000</code></td><td>Pass</td></tr>
+  <tr><td>4</td><td>Selenium TestNG Suite</td><td><code>mvn -B test</code></td><td>Pass (6/6)</td></tr>
+  <tr><td>5</td><td>Extent Report Check</td><td>test -f <code>reports/ExtentReport.html</code></td><td>Pass</td></tr>
+  <tr><td>6</td><td>Cypress TC07</td><td><code>npx cypress run --spec cypress/e2e/product-search.cy.js</code></td><td>Pass (1/1)</td></tr>
+  <tr><td>7</td><td>JMeter (optional)</td><td><code>jmeter -n -t ... -l ... -e -o ...</code></td><td>Skipped</td></tr>
+  <tr><td>Post</td><td>Publish + archive + cleanup</td><td>junit, publishHTML, archiveArtifacts, kill own PID</td><td>Pass</td></tr>
+</table>
+
+<h2>11.5 JMeter parameters — quick reference</h2>
+<table>
+  <tr><th>Parameter</th><th>Value</th><th>Meaning</th></tr>
+  <tr><td>Threads (users)</td><td>20</td><td>Virtual users per plan</td></tr>
+  <tr><td>Ramp-up</td><td>10 s</td><td>Time to start all users</td></tr>
+  <tr><td>Loop count</td><td>5</td><td>Iterations per user</td></tr>
+  <tr><td>Total samples</td><td>100 per plan</td><td>20 × 5</td></tr>
+  <tr><td>Connect timeout</td><td>10 s</td><td>TCP connection limit</td></tr>
+  <tr><td>Response timeout</td><td>20 s</td><td>Read limit; source of the two timeouts</td></tr>
+  <tr><td>Error %</td><td>0 / 1 / 1</td><td>Products / Search / Login</td></tr>
+  <tr><td>Throughput</td><td>2.58 / 2.77 / 6.77 per s</td><td>Products / Search / Login</td></tr>
+</table>
+
+<h2>11.6 Two-minute explanation</h2>
+<div class="box">
+  <p>"My project is ShopSmart, an e-commerce website testing project for STQA. The application is a storefront
+  built with HTML, CSS and JavaScript, and all its data comes from the DummyJSON REST API.</p>
+  <p>I tested it through the complete cycle. I wrote requirements, a test plan and manual test cases, then
+  automated six critical flows with Selenium WebDriver, TestNG and the Page Object Model: valid and invalid
+  login, product loading, search with an empty state, category filtering, and add to cart.</p>
+  <p>I also ran one Cypress end-to-end search test that cross-checks the UI total with the live API, generated an
+  Extent HTML report, and load-tested three API endpoints with JMeter using 20 users and 100 requests each.</p>
+  <p>The results: six of six Selenium tests passed, the Cypress test passed, and 99 to 100 percent of the load
+  samples succeeded — the two failures were read timeouts on the public API. I found four real defects, including
+  an out-of-stock product that can still be added to the cart, and I traced all 24 requirements in a traceability
+  matrix.</p>
+  <p>Finally, I built a Jenkins pipeline with seven stages. Build number seven finished successfully in about 81
+  seconds, and Jenkins published the Extent report and archived the screenshots and logs."</p>
+</div>
+
+<h2>11.7 Five-minute explanation (structure to follow)</h2>
+<table>
+  <tr><th>Minute</th><th>Say this</th></tr>
+  <tr><td>0–1</td><td>Introduction, what ShopSmart is, the API, the eight pages, the 10 phases.</td></tr>
+  <tr><td>1–2</td><td>The framework: Java 21, Maven, Selenium 4, TestNG, POM, the eight classes and why each
+  exists. Mention <code>aria-busy</code> waiting and the 30-second wait fix.</td></tr>
+  <tr><td>2–3</td><td>The six tests, one by one, with their key assertion and the real durations. Mention that
+  TC04 is the slowest because it makes two API calls.</td></tr>
+  <tr><td>3–4</td><td>Jenkins: CI/CD meaning, the seven stages, the environment fix (Java 21 + Node path), the
+  failures from builds 1–6 and why build 7 succeeded. Open the Test Result page and the Extent link.</td></tr>
+  <tr><td>4–5</td><td>JMeter numbers, the two timeouts, the four defects with one root cause, the RTM summary,
+  limitations, and what you would improve. End with the honest point: a green build is not a bug-free
+  product.</td></tr>
+</table>
+
+<h2>11.8 Numbers to memorise</h2>
+<table>
+  <tr><th>Number</th><th>What it is</th></tr>
+  <tr><td>194 / 24 / 208</td><td>Products / categories / users in DummyJSON</td></tr>
+  <tr><td>6</td><td>Selenium tests (2 login, 3 product, 1 cart)</td></tr>
+  <tr><td>1</td><td>Cypress test (TC07)</td></tr>
+  <tr><td>100 × 3</td><td>JMeter requests, 300 in total</td></tr>
+  <tr><td>4</td><td>Defects: 1 Medium, 3 Low, all Open</td></tr>
+  <tr><td>24 / 7 / 7 / 10</td><td>Requirements / full / partial / none</td></tr>
+  <tr><td>7</td><td>Pipeline stages</td></tr>
+  <tr><td>80.8 s</td><td>Build #7 duration</td></tr>
+  <tr><td>6 / 0 / 0 / 100 %</td><td>Passed / failed / skipped / pass rate</td></tr>
+  <tr><td>30 s</td><td>Explicit wait (was 15 s; caused a timeout)</td></tr>
+</table>
+
+<h2>11.9 Last-minute checklist before you enter</h2>
+<ol>
+  <li>Start the site: <code>cd "/Users/aavani/Desktop/external assignment /stlc project" &amp;&amp; python3 -m http.server 8000</code>.</li>
+  <li>Start Jenkins: <code>JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home /opt/homebrew/bin/jenkins --httpPort=8080</code>.</li>
+  <li>Open <code>http://127.0.0.1:8080/job/ShopSmart-STQA-Pipeline/7/</code> — Build #7 page.</li>
+  <li>Open tabs: Console Output, Test Result, ShopSmart Extent Report, Build Artifacts.</li>
+  <li>Open <code>selenium-framework/reports/ExtentReport.html</code> and one JMeter dashboard.</li>
+  <li>Keep this guide's Part 7 script and Part 11 tables in front of you.</li>
+</ol>
+
+<div class="box" style="margin-top:8mm">
+  <div class="t">Final word</div>
+  <p>You do not need to defend a perfect project. You need to explain a real one: what you built, what you
+  tested, what passed, what failed, what is still broken, and what you learned. Build #7 is green, four defects
+  are open, and you can explain exactly why both statements are true. That is a strong viva.</p>
+</div>
+
+</body>
+</html>

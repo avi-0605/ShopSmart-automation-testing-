@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Community · ShopSmart</title>
+  <meta name="description" content="Meet the ShopSmart community — demo user profiles loaded from the DummyJSON users API." />
+  <meta name="theme-color" content="#f7f5f0" />
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/products.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="users">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="ShopSmart home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-name">ShopSmart</span>
+      </a>
+
+      <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="products.html">Shop</a>
+        <div class="nav-drop" id="categories-dropdown">
+          <button class="nav-link" id="categories-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="categories-menu">
+            Categories
+            <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+          <div class="nav-drop-menu" id="categories-menu" role="menu">
+            <a class="nav-drop-item" role="menuitem" href="products.html">All Categories</a>
+          </div>
+        </div>
+        <a class="nav-link is-active" href="users.html">Community</a>
+      </nav>
+
+      <form class="header-search" id="header-search-form" role="search" autocomplete="off">
+        <label class="visually-hidden" for="search-input">Search products</label>
+        <input class="header-search-input" id="search-input" data-testid="search-input" name="q" type="search" placeholder="Search products or brands…" autocomplete="off" />
+        <button class="search-clear" id="clear-search" data-testid="clear-search" type="button" aria-label="Clear search" hidden>
+          <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+        <button class="search-submit" id="search-button" data-testid="search-button" type="submit" aria-label="Search">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.4" /><path d="m20 20-4.2-4.2" /></svg>
+        </button>
+      </form>
+
+      <div class="header-actions">
+        <a class="header-action" id="account-link" href="login.html" aria-label="Sign in to your account">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6" /><path d="M4.5 20a7.5 7.5 0 0 1 15 0" /></svg>
+          <span class="header-action-text" id="account-label">Sign in</span>
+        </a>
+        <a class="header-action cart-action" id="cart-icon" data-testid="cart-icon" href="cart.html" aria-label="Shopping cart">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.1l2.3 10.1a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 1.9-1.5L21 8H6" /><circle cx="10" cy="19.5" r="1.3" /><circle cx="18" cy="19.5" r="1.3" /></svg>
+          <span class="cart-count" id="cart-count" data-testid="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav class="container mobile-nav" aria-label="Mobile navigation">
+        <a href="index.html">Home</a>
+        <a href="products.html">Shop all products</a>
+        <a href="products.html">Categories</a>
+        <a href="users.html">Community</a>
+        <a href="cart.html">Shopping cart</a>
+        <a href="login.html" id="mobile-account-link">Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span aria-current="page">Community</span>
+        </nav>
+        <div class="page-head-row">
+          <div>
+            <h1>The ShopSmart community</h1>
+            <p class="page-subtitle">A sample of shoppers from the DummyJSON users API — part of the public demo data that powers this storefront.</p>
+          </div>
+          <p class="results-count" id="users-count" data-testid="users-count" role="status" aria-live="polite">Loading members…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="state-panel state-panel--error" id="users-error" role="alert" hidden>
+          <div class="state-icon" aria-hidden="true">!</div>
+          <h2>Community unavailable</h2>
+          <p id="users-error-message">The user list could not be loaded.</p>
+          <button class="btn btn-outline" id="retry-users" data-testid="retry-users" type="button">Try again</button>
+        </div>
+
+        <div class="users-grid" id="users-grid" data-testid="users-grid" aria-busy="true"></div>
+
+        <div class="catalog-footer">
+          <button class="btn btn-outline" id="load-more-users" data-testid="load-more-users" type="button" hidden>Load more members</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand brand--inverse" href="index.html" aria-label="ShopSmart home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-name">ShopSmart</span>
+        </a>
+        <p class="footer-tagline">Everyday essentials and considered finds, curated for the way you live.</p>
+        <p class="footer-demo">Demo storefront · Product data from the DummyJSON API.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="products.html">All products</a></li>
+          <li><a href="products.html?sort=rating">Top rated</a></li>
+          <li><a href="products.html?sort=discount">Special offers</a></li>
+          <li><a href="products.html?sort=price-asc">Best value</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Account</h3>
+        <ul>
+          <li><a href="profile.html">My profile</a></li>
+          <li><a href="cart.html">Shopping cart</a></li>
+          <li><a href="checkout.html">Checkout</a></li>
+          <li><a href="login.html">Sign in</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Support</h3>
+        <ul class="footer-contact">
+          <li><a href="mailto:hello@shopsmart.demo">hello@shopsmart.demo</a></li>
+          <li><a href="tel:+15550142026">+1 (555) 014-2026</a></li>
+        </ul>
+        <p class="footer-note">Mon–Fri, 9am – 6pm<br />Free returns within 30 days</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="footer-year">2026</span> ShopSmart. Educational project.</p>
+      <p>STQA Project · Step 1 · Front-end only</p>
+    </div>
+  </footer>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/users.js"></script>
+</body>
+</html>

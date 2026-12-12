@@ -1,0 +1,94 @@
+Warning: The allowCypressEnv configuration option is enabled. This allows any browser code to read values from Cypress.env(). This is insecure and will be removed in a future major version.
+
+1. Replace Cypress.env() calls with cy.env() (for sensitive values) or Cypress.expose() (for public configuration)
+2. Set allowCypressEnv: false in your Cypress configuration to disable Cypress.env()
+
+Learn more: https://on.cypress.io/cypress-env-migration
+
+
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        15.21.2                                                                        │
+  │ Browser:        Electron 138 (headless)                                                        │
+  │ Node Version:   v25.9.0 (/Users/aavani/.nvm/versions/node/v25.9.0/bin/node)                    │
+  │ Specs:          1 found (_defect_probe.cy.js)                                                  │
+  │ Searched:       cypress/e2e/_defect_probe.cy.js                                                │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  _defect_probe.cy.js                                                             (1 of 1)
+
+
+  Defect probe - ShopSmart
+    1) BUG-001: product error state leaves grid aria-busy="true"
+    ✓ BUG-002: previous result count stays visible while a new search loads (10879ms)
+    ✓ BUG-003: a failed Load more clears the already loaded user list (11739ms)
+    ✓ BUG-004: category API failure shows no active chip and a wrong toast (4308ms)
+
+
+  3 passing (34s)
+  1 failing
+
+  1) Defect probe - ShopSmart
+       BUG-001: product error state leaves grid aria-busy="true":
+
+      AssertionError: defect: aria-busy is never reset in showError(): expected 'false' to equal 'true'
+      + expected - actual
+
+      -'false'
+      +'true'
+      
+      at Context.eval (webpack://shopsmart-cypress/./cypress/e2e/_defect_probe.cy.js:20:73)
+      at getRet (http://127.0.0.1:8000/__cypress/runner/cypress_runner.js:121395:20)
+      at tryCatcher (http://127.0.0.1:8000/__cypress/runner/cypress_runner.js:1780:23)
+      at Promise.attempt.Promise.try (http://127.0.0.1:8000/__cypress/runner/cypress_runner.js:4288:29)
+      at Context.thenFn (http://127.0.0.1:8000/__cypress/runner/cypress_runner.js:121406:66)
+      at Context.then (http://127.0.0.1:8000/__cypress/runner/cypress_runner.js:121657:21)
+
+
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      1                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  4                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     33 seconds                                                                       │
+  │ Spec Ran:     _defect_probe.cy.js                                                              │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /Users/aavani/Desktop/external assignment /stlc project/cypress/cypress/screensh    (2560x1440)
+     ots/_defect_probe.cy.js/Defect probe - ShopSmart -- BUG-001 product error state                
+     leaves grid aria-busy=true (failed).png                                                        
+  -  /Users/aavani/Desktop/external assignment /stlc project/cypress/cypress/screensh    (2560x4020)
+     ots/_defect_probe.cy.js/BUG-002-stale-count-during-load.png                                    
+  -  /Users/aavani/Desktop/external assignment /stlc project/cypress/cypress/screensh    (2560x2370)
+     ots/_defect_probe.cy.js/BUG-003-users-list-cleared-on-error.png                                
+  -  /Users/aavani/Desktop/external assignment /stlc project/cypress/cypress/screensh    (2560x5246)
+     ots/_defect_probe.cy.js/BUG-004-category-failure-no-active-chip.png                            
+
+
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✖  _defect_probe.cy.js                      00:33        4        3        1        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✖  1 of 1 failed (100%)                     00:33        4        3        1        -        -  
+

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="ShopSmart Selenium Automation Suite" verbose="1">
+    <listeners>
+        <listener class-name="com.shopsmart.listeners.TestListener" />
+    </listeners>
+
+    <parameter name="browser" value="chrome" />
+
+    <test name="ShopSmart Critical E2E Scenarios">
+        <classes>
+            <class name="com.shopsmart.tests.LoginTest" />
+            <class name="com.shopsmart.tests.ProductTest" />
+            <class name="com.shopsmart.tests.CartTest" />
+        </classes>
+    </test>
+</suite>

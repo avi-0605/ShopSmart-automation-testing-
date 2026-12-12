@@ -1,0 +1,14 @@
+{
+  "name": "shopsmart-cypress",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ShopSmart STQA project - Cypress end-to-end test (TC07 Product Search)",
+  "scripts": {
+    "test": "cypress run",
+    "test:headed": "cypress run --headed",
+    "test:open": "cypress open"
+  },
+  "devDependencies": {
+    "cypress": "^15.5.0"
+  }
+}

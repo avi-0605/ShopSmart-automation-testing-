@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ShopSmart STQA – Test Case and Automation Documentation</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 14mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #23201d; font-size: 8.9pt; line-height: 1.42; margin: 0; }
+  h1 { font-size: 19pt; margin: 0 0 1.5mm; letter-spacing: -.3pt; }
+  .sub { font-size: 9.4pt; color: #5c5650; margin-bottom: 3mm; }
+  .rule { height: 3px; width: 40mm; background: #b4552f; margin-bottom: 4mm; }
+  h2 { font-size: 11.4pt; margin: 5mm 0 2mm; padding-bottom: 1.2mm; border-bottom: 1.5px solid #b4552f; page-break-after: avoid; }
+  h3 { font-size: 9.6pt; margin: 3.5mm 0 1.2mm; color: #b4552f; page-break-after: avoid; }
+  p { margin: 0 0 2mm; }
+  ul, ol { margin: 0 0 2mm; padding-left: 5mm; }
+  li { margin-bottom: .8mm; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 3.5mm; font-size: 8.1pt; page-break-inside: avoid; }
+  th { background: #f3efea; text-align: left; padding: 1.4mm 1.8mm; border: 1px solid #ddd5cc; font-weight: 700; }
+  td { padding: 1.4mm 1.8mm; border: 1px solid #e4ddd5; vertical-align: top; }
+  tr:nth-child(even) td { background: #fbf9f7; }
+  code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 7.6pt; background: #f4f1ed; padding: .3mm 1mm; border-radius: 2px; }
+  pre { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 7.4pt; line-height: 1.4; background: #f7f4f0; border: 1px solid #e4ddd5; border-left: 3px solid #b4552f; padding: 2mm 3mm; white-space: pre-wrap; margin: 1.5mm 0 3mm; page-break-inside: avoid; }
+  .meta { font-size: 8.6pt; border: 1px solid #e4ddd5; background: #fbf9f7; padding: 2.5mm 3.5mm; margin-bottom: 3mm; }
+  .meta b { color: #b4552f; }
+  .tag { display: inline-block; font-size: 7pt; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #fff; background: #b4552f; padding: .3mm 1.3mm; border-radius: 2px; }
+  .tag.g { background: #4a7c59; }
+  .tag.n { background: #6b635c; }
+  .two { display: flex; gap: 4mm; }
+  .two > div { flex: 1; }
+  .small { font-size: 8pt; color: #5c5650; }
+  .note { border-left: 3px solid #d89b5a; background: #fdf6ef; padding: 1.8mm 3mm; margin: 2mm 0 3mm; font-size: 8.3pt; }
+  .pb { page-break-before: always; }
+  .ok { color: #2f6b45; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<h1>ShopSmart STQA — Test Case and Automation Documentation</h1>
+<div class="sub">E-commerce website testing (Project 39, DummyJSON) · Selenium + TestNG suite (6 cases) · Cypress spec (1 case)</div>
+<div class="rule"></div>
+
+<div class="meta">
+  <b>Application under test:</b> ShopSmart static storefront at <code>http://127.0.0.1:8000</code>, data from the public DummyJSON API.<br>
+  <b>Automation:</b> Selenium 4.27 + TestNG 7.10 + Page Object Model (Java 21, Maven); Cypress 13 E2E spec.<br>
+  <b>Verified run:</b> Jenkins <b>Build #7 — SUCCESS</b>, 12 December 2026, 80.8 s total · Selenium <b>6 passed</b> · Cypress <b>1 passing</b>.<br>
+  <b>Source:</b> every step, locator, assertion and duration below is read from the project code and that build's logs.
+</div>
+
+<h2>1. What the automation covers</h2>
+<table>
+  <tr><th style="width:16%">Layer</th><th style="width:20%">Tool</th><th style="width:14%">Cases</th><th>Scope</th></tr>
+  <tr><td>Selenium UI suite</td><td>Selenium WebDriver 4.27, TestNG, Maven Surefire</td><td>TC01 – TC06</td><td>Login (valid, invalid), catalogue load, search + empty state, category filter, add to cart and cart page.</td></tr>
+  <tr><td>Cypress UI spec</td><td>Cypress 13, JavaScript</td><td>TC07</td><td>Header search from the homepage to the results grid, plus a cross-check against the real DummyJSON response.</td></tr>
+  <tr><td>Reporting</td><td>Extent Reports 5.1</td><td>—</td><td><code>reports/ExtentReport.html</code> — one node per test, pass/fail with duration, failure screenshot embedded.</td></tr>
+  <tr><td>Performance</td><td>Apache JMeter</td><td>3 plans</td><td>Products, search, login — 100 samples each. Run outside Build #7 (stage 7 was skipped).</td></tr>
+</table>
+<p class="small">Both tools drive the same website and the same live API. Selenium starts a real Chrome browser through WebDriverManager; Cypress runs its own bundled browser and uses <code>cy.request</code> for the API check.</p>
+
+<h2>2. Environment the tests need</h2>
+<table>
+  <tr><th style="width:24%">Component</th><th style="width:20%">Version used</th><th>Why it is needed</th></tr>
+  <tr><td>Java (JDK)</td><td>21 (Temurin)</td><td>Compiles and runs the Maven project.</td></tr>
+  <tr><td>Apache Maven</td><td>3.x</td><td>Downloads dependencies and runs TestNG through Surefire.</td></tr>
+  <tr><td>Google Chrome</td><td>Current</td><td>Browser driven by Selenium. The driver is downloaded automatically by WebDriverManager.</td></tr>
+  <tr><td>Node.js + npm</td><td>v25.9.0</td><td>Runs Cypress.</td></tr>
+  <tr><td>Python 3</td><td>Any 3.x</td><td>Starts the local static server on port 8000 (<code>http.server</code>).</td></tr>
+  <tr><td>Network</td><td>Required</td><td>Product, search, login and cart data come from the DummyJSON API.</td></tr>
+</table>
+<p>Both suites need the site to be served first, from the project root: <code>python3 -m http.server 8000</code>. Selenium and Cypress both open <code>http://127.0.0.1:8000/index.html</code>.</p>
+
+<h2 class="pb">3. The six Selenium test cases</h2>
+<table>
+  <tr>
+    <th style="width:7%">ID</th><th style="width:16%">Class / method</th><th style="width:30%">Steps in the browser</th><th style="width:38%">Assertions</th><th style="width:9%">Time</th>
+  </tr>
+  <tr>
+    <td><b>TC01</b></td>
+    <td><code>LoginTest</code><br><code>tc01_validLogin</code></td>
+    <td>Open homepage → click Account in the header → login page → type <code>emilys</code> / <code>emilyspass</code> → click Login.</td>
+    <td>URL contains <code>profile.html</code>; profile panel visible; name equals <b>Emily Johnson</b>; email is not empty.</td>
+    <td>2.375 s</td>
+  </tr>
+  <tr>
+    <td><b>TC02</b></td>
+    <td><code>LoginTest</code><br><code>tc02_invalidLogin</code></td>
+    <td>Open login page → type <code>invalid_user</code> / <code>wrong_password</code> → click Login.</td>
+    <td>Error banner is displayed; message contains <i>Incorrect username or password</i>; URL still contains <code>login.html</code> (no redirect).</td>
+    <td>1.483 s</td>
+  </tr>
+  <tr>
+    <td><b>TC03</b></td>
+    <td><code>ProductTest</code><br><code>tc03_productLoading</code></td>
+    <td>Homepage must finish loading (category grid + trending grid) → click hero <i>Shop now</i> → catalogue page.</td>
+    <td>Product cards on <code>products.html</code> greater than 0; every card shows a non-blank name and a price that starts with <code>$</code>.</td>
+    <td>1.511 s</td>
+  </tr>
+  <tr>
+    <td><b>TC04</b></td>
+    <td><code>ProductTest</code><br><code>tc04_productSearch</code></td>
+    <td>Type <code>phone</code> in the header search and submit → then search <code>zzzznotfound123</code>.</td>
+    <td>Heading is <b>Search results</b>; result titles are not empty; at least one title contains "phone"; the nonsense query shows 0 cards and the empty-state message.</td>
+    <td>7.215 s</td>
+  </tr>
+  <tr>
+    <td><b>TC05</b></td>
+    <td><code>ProductTest</code><br><code>tc05_categoryFiltering</code></td>
+    <td>Open catalogue → click the <code>smartphones</code> category chip → open the first product.</td>
+    <td>URL contains <code>category=smartphones</code>; chip has class <code>is-active</code>; heading is <b>Smartphones</b>; at least one product; opened product's category is <b>Smartphones</b>.</td>
+    <td>2.590 s</td>
+  </tr>
+  <tr>
+    <td><b>TC06</b></td>
+    <td><code>CartTest</code><br><code>tc06_addToCart</code></td>
+    <td>Open catalogue → loop the cards until a product is in stock → open it → click <i>Add to cart</i> → open the cart.</td>
+    <td>Header cart count becomes <b>1</b>; cart has 1 item row; the added product title appears in the cart; total is not <code>$0.00</code>.</td>
+    <td>2.332 s</td>
+  </tr>
+</table>
+<p class="small">Times are from the Jenkins Build #7 TestNG result (suite total 35.25 s). The suite report shows <b>6 tests, 0 failures, 0 skips</b>.</p>
+
+<h3>Test data and the DummyJSON demo account</h3>
+<ul>
+  <li><b>Valid login:</b> <code>emilys</code> / <code>emilyspass</code> — a real DummyJSON demo user, so the profile returns "Emily Johnson".</li>
+  <li><b>Invalid login:</b> <code>invalid_user</code> / <code>wrong_password</code> — DummyJSON returns HTTP 400, the page shows its error banner.</li>
+  <li><b>Search:</b> <code>phone</code> is a word DummyJSON matches; <code>zzzznotfound123</code> is used on purpose to test the empty state.</li>
+  <li><b>Category:</b> <code>smartphones</code> is the DummyJSON slug used in the chip's <code>data-category</code> attribute.</li>
+  <li><b>Cart:</b> TC06 does not hard-code a product. It scans cards and picks the first one whose stock pill is not "Out of stock", which is why the test stays stable when the API data changes.</li>
+</ul>
+
+<h2 class="pb">4. What runs in Selenium</h2>
+<p>The framework follows the <b>Page Object Model</b>: test classes hold only steps and assertions, page classes hold locators and actions, and one base class owns the browser. There is no duplicated locator in the test files.</p>
+
+<div class="two">
+<div>
+<h3>Main and test code</h3>
+<pre>selenium-framework/
+├─ src/main/java/com/shopsmart/
+│   ├─ config/ConfigReader.java
+│   ├─ driver/DriverFactory.java
+│   ├─ pages/BasePage.java
+│   ├─ pages/HomePage.java
+│   ├─ pages/LoginPage.java
+│   ├─ pages/ProfilePage.java
+│   ├─ pages/ProductsPage.java
+│   ├─ pages/ProductDetailsPage.java
+│   ├─ pages/CartPage.java
+│   ├─ utils/ExtentManager.java
+│   └─ utils/ScreenshotUtil.java
+├─ src/test/java/com/shopsmart/
+│   ├─ base/BaseTest.java
+│   ├─ listeners/TestListener.java
+│   ├─ tests/LoginTest.java
+│   ├─ tests/ProductTest.java
+│   ├─ tests/CartTest.java
+│   └─ tests/FrameworkSmokeTest.java
+├─ src/main/resources/config.properties
+├─ testng.xml
+└─ pom.xml</pre>
+</div>
+<div>
+<h3>Run settings (<code>config.properties</code>)</h3>
+<pre>baseUrl=http://127.0.0.1:8000
+browser=chrome
+headless=false
+implicitWait=5
+explicitWait=30
+pageLoadTimeout=30</pre>
+<p class="small">The explicit wait is 30 s because the catalogue loads all 194 products in one request. 15 s caused intermittent timeouts in TC06.</p>
+<h3>How it is started</h3>
+<pre>cd selenium-framework
+mvn clean test        # runs testng.xml via Surefire
+open reports/ExtentReport.html</pre>
+</div>
+</div>
+
+<h3>Lifecycle of one test</h3>
+<ol>
+  <li><code>testng.xml</code> starts the suite <i>ShopSmart Selenium Automation Suite</i>, passes the parameter <code>browser=chrome</code> and registers <code>TestListener</code>.</li>
+  <li><code>BaseTest.setUp()</code> runs before each method: reads the browser and base URL, calls <code>DriverFactory.initDriver()</code>, then opens <code>index.html</code>.</li>
+  <li><code>DriverFactory</code> downloads the matching driver with WebDriverManager, sets a 1440×900 window, applies the implicit, explicit and page-load timeouts, and stores the driver in a <code>ThreadLocal</code>.</li>
+  <li>The test method calls page-object methods, e.g. <code>homePage.openShop()</code>, <code>productsPage.selectCategory("smartphones")</code>, <code>detailsPage.addToCart()</code>, and checks results with TestNG <code>Assert</code>.</li>
+  <li><code>TestListener</code> creates the Extent node on start, logs the duration on pass, and on failure captures a screenshot before teardown and embeds it in the report.</li>
+  <li><code>BaseTest.tearDown()</code> quits the browser and clears the thread.</li>
+  <li><code>onFinish</code> writes the suite totals to the report and flushes it to disk.</li>
+</ol>
+
+<h3>How the tests wait (no fixed sleeps)</h3>
+<table>
+  <tr><th style="width:26%">Wait</th><th>Used for</th></tr>
+  <tr><td><code>waitForProductsLoaded()</code></td><td>Waits until <code>#product-grid</code> has <code>aria-busy="false"</code>, i.e. the DummyJSON request finished. Replaces any "sleep 3 seconds".</td></tr>
+  <tr><td><code>waitForUrlContains()</code></td><td>Waits for navigation to <code>profile.html</code> or for <code>category=</code> in the URL.</td></tr>
+  <tr><td><code>waitForVisible()</code> / <code>waitForText()</code></td><td>Waits for an element to appear before reading or clicking it.</td></tr>
+  <tr><td><code>ElementToBeClickable</code></td><td>Used before clicking a product link, after scrolling it into view.</td></tr>
+</table>
+
+<h3>Locator strategy</h3>
+<p>Locators use stable <code>id</code> values from the HTML first (<code>#login-username</code>, <code>#add-to-cart</code>, <code>#cart-total</code>) and CSS selectors on data attributes second (<code>.product-card[data-product-id]</code>, <code>[data-cart-item]</code>, <code>.chip[data-category='smartphones']</code>). No locator depends on text position or layout, so a CSS change does not break the suite.</p>
+
+<h2>5. What runs in Cypress (TC07)</h2>
+<p>One spec file, <code>cypress/cypress/e2e/product-search.cy.js</code>, one <code>it()</code> block. It repeats the search journey in a different tool to show that the same behaviour can be verified two ways.</p>
+
+<div class="two">
+<div>
+<h3>Configuration</h3>
+<pre>baseUrl: http://127.0.0.1:8000
+specPattern: cypress/e2e/**/*.cy.js
+viewport: 1440 x 900
+defaultCommandTimeout: 15000
+responseTimeout: 30000
+pageLoadTimeout: 60000
+video: false
+screenshotOnRunFailure: true</pre>
+<h3>Custom command</h3>
+<pre>// cypress/support/e2e.js
+Cypress.Commands.add('waitForCatalogue', () =&gt; {
+  cy.get('#product-grid', { timeout: 30000 })
+    .should('have.attr', 'aria-busy', 'false');
+});</pre>
+</div>
+<div>
+<h3>Steps in the spec</h3>
+<ol>
+  <li>Visit <code>/index.html</code>; page title contains "ShopSmart"; search box is visible.</li>
+  <li>Clear and type <code>phone</code>; check the field value.</li>
+  <li>Click the search button.</li>
+  <li>Check the URL is <code>/products.html</code> with <code>q=phone</code>.</li>
+  <li><code>cy.waitForCatalogue()</code> — grid must leave the loading state.</li>
+  <li>Heading is "Search results"; subtitle contains the query.</li>
+  <li>At least one product card is shown.</li>
+  <li>Counter matches <code>Showing X of Y products</code>; X is not bigger than Y.</li>
+  <li>Card count equals the smaller of X and 12 (the page shows 12 per batch).</li>
+  <li>Every card has a title; at least one title contains "phone".</li>
+  <li><code>cy.request</code> to <code>dummyjson.com/products/search?q=phone&amp;limit=0</code>: status 200 and the UI total equals the API total.</li>
+  <li>Every price matches <code>$\d+.\d{2}</code>; the first card links to <code>product-details.html?id=N</code>.</li>
+  <li>Save two screenshots: <code>TC07-product-search-grid</code> (cards) and <code>TC07-product-search-results</code> (viewport).</li>
+</ol>
+</div>
+</div>
+
+<div class="note">
+<b>Why the assertion is written that way.</b> DummyJSON searches the title <i>and</i> the description, brand and category, so "Oppo A57" is a correct result for "phone" even though its title has no "phone" in it. The spec therefore asserts that <i>at least one</i> title matches, and that the counter, the card count and the API total agree. That is a true check; forcing every title to contain "phone" would produce a false failure.
+</div>
+
+<h3>How it is started</h3>
+<pre>python3 -m http.server 8000        # from the project root, terminal 1
+cd cypress &amp;&amp; npx cypress run     # terminal 2 (headless)
+npx cypress open                  # optional: interactive runner</pre>
+<p class="small">Cypress starts its own browser; the site must already be served. The Jenkins stage 6 runs the same command. Evidence lands in <code>cypress/cypress/screenshots/product-search.cy.js/</code> and <code>cypress/cypress/videos/</code> (videos are turned off, so screenshots only).</p>
+
+<h2>6. Results and evidence</h2>
+<table>
+  <tr><th style="width:26%">What</th><th style="width:34%">Result</th><th>Evidence file</th></tr>
+  <tr><td>Selenium suite (TC01–TC06)</td><td class="ok">6 passed, 0 failed, 0 skipped · 35.25 s</td><td><code>selenium-framework/target/surefire-reports/</code>, Extent report</td></tr>
+  <tr><td>Cypress spec (TC07)</td><td class="ok">1 passing · about 6 s</td><td>Jenkins stage 6 log, Cypress screenshots</td></tr>
+  <tr><td>Extent report</td><td class="ok">6 tests, 100% pass, suite totals written</td><td><code>reports/ExtentReport.html</code> (published by Jenkins as “ShopSmart Extent Report”)</td></tr>
+  <tr><td>Full pipeline</td><td class="ok">Build #7 — SUCCESS, 80.8 s</td><td>Jenkins build page <code>/job/ShopSmart-STQA-Pipeline/7/</code></td></tr>
+  <tr><td>JMeter (3 plans)</td><td><span class="tag n">Outside #7</span> products 100 samples / 0 errors; search and login 100 samples / 1 timeout each</td><td><code>jmeter/results/*-html/</code></td></tr>
+</table>
+
+<h2>7. How to reproduce the run</h2>
+<pre># 1. serve the website (project root)
+python3 -m http.server 8000
+
+# 2. Selenium suite, 6 tests
+cd selenium-framework &amp;&amp; mvn clean test
+
+# 3. Cypress spec, 1 test
+cd ../cypress &amp;&amp; npx cypress run
+
+# 4. full pipeline in Jenkins
+#    open http://127.0.0.1:8080/job/ShopSmart-STQA-Pipeline/ and click Build Now</pre>
+<p>Expected result: 6 Selenium tests pass, 1 Cypress test passes, the Extent report shows 100% and Jenkins ends in SUCCESS.</p>
+
+<h2>8. Limits of this documentation</h2>
+<ul>
+  <li><b>Six Selenium cases and one Cypress case are automated.</b> The project's manual plan has 24 cases; the rest were run by hand, not by code.</li>
+  <li><b><code>FrameworkSmokeTest.java</code> is not in <code>testng.xml</code></b>, so it does not run in the suite. Only the three test classes above execute.</li>
+  <li><b>The <code>headless</code> flag is read but the Jenkins run does not switch it on</b>; the browser runs with a visible window on the agent machine.</li>
+  <li><b>There is no backend.</b> Cart and login state live in the browser; DummyJSON simulates the write operations, so a "real" order is never created.</li>
+  <li><b>Times differ between machines and runs.</b> The numbers above are from Build #7; a local <code>mvn test</code> will show different values.</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ShopSmart STQA – Quick Revision Sheet</title>
+<style>
+  @page { size: A4; margin: 12mm 12mm; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #23201d; font-size: 8.6pt; line-height: 1.38; margin: 0; }
+  h1 { font-size: 17pt; margin: 0 0 1mm; letter-spacing: -.3pt; }
+  .sub { font-size: 8.6pt; color: #6b635c; margin-bottom: 4mm; }
+  h2 { font-size: 9.6pt; text-transform: uppercase; letter-spacing: .08em; color: #b4552f; margin: 4mm 0 1.5mm; border-bottom: 1px solid #ddd5cc; padding-bottom: .8mm; }
+  table { width: 100%; border-collapse: collapse; font-size: 8pt; margin-bottom: 2mm; }
+  th { background: #f3efea; text-align: left; padding: 1.2mm 1.8mm; border: 1px solid #ddd5cc; }
+  td { padding: 1.2mm 1.8mm; border: 1px solid #e4ddd5; vertical-align: top; }
+  ul { margin: 0 0 2mm; padding-left: 4.5mm; } li { margin-bottom: .6mm; }
+  .cols { column-count: 2; column-gap: 6mm; }
+  .box { border: 1px solid #e4ddd5; background: #fbf9f7; padding: 2.5mm 3mm; margin-bottom: 2.5mm; }
+  .box b { color: #9c5a1f; }
+  code { font-family: Menlo, monospace; font-size: 7.6pt; background: #f4f1ed; padding: 0 .6mm; }
+  .two { display: flex; gap: 5mm; }
+  .two > div { flex: 1; }
+</style>
+</head>
+<body>
+
+<h1>ShopSmart STQA — Quick Revision Sheet</h1>
+<div class="sub">Project 39 · Selenium + TestNG · Cypress · Extent · JMeter · Jenkins · Build #7 SUCCESS (80.8 s)</div>
+
+<h2>60-second overview</h2>
+<div class="box">
+ShopSmart = storefront in HTML/CSS/JS, data from <b>DummyJSON</b> (194 products, 24 categories, 208 users), cart in
+localStorage. Tested through 10 phases. Automation: <b>6 Selenium tests</b> (POM), <b>1 Cypress</b> test, <b>3 JMeter</b>
+plans (20 users × 5 loops = 100 requests each). Reporting: <b>Extent</b> 6 pass / 0 fail. Defects: <b>4 open</b> (1 Medium,
+3 Low). Coverage: RTM with <b>24 requirements</b> (7 full, 7 partial, 10 none). CI: Jenkins job
+<code>ShopSmart-STQA-Pipeline</code>, 7 stages, <b>Build #7 SUCCESS</b>.
+</div>
+
+<h2>Test cases — quick table</h2>
+<table>
+  <tr><th>ID</th><th>Method</th><th>Key assertion</th><th>Time</th></tr>
+  <tr><td>TC01</td><td>tc01_validLogin</td><td>URL has profile.html; name = Emily Johnson; email not empty</td><td>2.375 s</td></tr>
+  <tr><td>TC02</td><td>tc02_invalidLogin</td><td>Error shown; message "Incorrect username or password"; still on login.html</td><td>1.483 s</td></tr>
+  <tr><td>TC03</td><td>tc03_productLoading</td><td>Count &gt; 0; every card has a title and a $ price</td><td>1.511 s</td></tr>
+  <tr><td>TC04</td><td>tc04_productSearch</td><td>Heading "Search results"; a title has "phone"; nonsense → 0 cards + empty state</td><td>7.215 s</td></tr>
+  <tr><td>TC05</td><td>tc05_categoryFiltering</td><td>URL category=smartphones; chip is-active; heading Smartphones; product category matches</td><td>2.590 s</td></tr>
+  <tr><td>TC06</td><td>tc06_addToCart</td><td>Badge "1"; 1 cart row; title present; total ≠ $0.00</td><td>2.332 s</td></tr>
+</table>
+
+<h2>Pipeline stages — quick table</h2>
+<table>
+  <tr><th>#</th><th>Stage</th><th>Command</th><th>#7</th></tr>
+  <tr><td>1</td><td>Prepare Source</td><td>java/mvn/node/npm versions + test -f required files</td><td>Pass</td></tr>
+  <tr><td>2</td><td>Maven Build</td><td><code>mvn -B -DskipTests clean test-compile</code></td><td>Pass</td></tr>
+  <tr><td>3</td><td>Start Server</td><td>curl reuse, else <code>python3 -m http.server 8000</code> + PID file</td><td>Pass</td></tr>
+  <tr><td>4</td><td>Selenium Suite</td><td><code>mvn -B test</code></td><td>Pass 6/6</td></tr>
+  <tr><td>5</td><td>Extent Check</td><td>test -f reports/ExtentReport.html</td><td>Pass</td></tr>
+  <tr><td>6</td><td>Cypress TC07</td><td><code>npx cypress run --spec cypress/e2e/product-search.cy.js</code></td><td>Pass 1/1</td></tr>
+  <tr><td>7</td><td>JMeter</td><td><code>jmeter -n -t plan -l jtl -e -o report</code></td><td>Skipped</td></tr>
+  <tr><td>Post</td><td>Publish + clean</td><td>junit, publishHTML, archiveArtifacts, kill own PID</td><td>Pass</td></tr>
+</table>
+
+<div class="two">
+<div>
+<h2>JMeter numbers</h2>
+<table>
+  <tr><th>Plan</th><th>Err</th><th>Avg</th><th>Thru</th></tr>
+  <tr><td>Products</td><td>0/100</td><td>4098 ms</td><td>2.58/s</td></tr>
+  <tr><td>Search</td><td>1/100</td><td>4206 ms</td><td>2.77/s</td></tr>
+  <tr><td>Login</td><td>1/100</td><td>2878 ms</td><td>6.77/s</td></tr>
+</table>
+Both errors = <code>SocketTimeoutException</code> (58.2 s, 42.1 s) on the public API.
+</div>
+<div>
+<h2>Defects (all Open)</h2>
+<ul>
+  <li><b>BUG-001</b> Medium — out-of-stock product can be added; quantity above stock.</li>
+  <li><b>BUG-002</b> Low — failed "Load more" clears users; recovery starts at member 25.</li>
+  <li><b>BUG-003</b> Low — stale "Showing 12 of 194" while a new search loads.</li>
+  <li><b>BUG-004</b> Low — category failure: no active chip, wrong "all products" toast.</li>
+</ul>
+</div>
+</div>
+
+<h2>Build #7 facts</h2>
+<table>
+  <tr><th>Result</th><th>Duration</th><th>Tests</th><th>Kept</th><th>Why success</th></tr>
+  <tr><td>SUCCESS</td><td>80.8 s</td><td>6 Selenium + 1 Cypress, 0 failed</td><td>Forever (<code>keepLog=true</code>)</td><td>All executed stages exited 0; JMeter skipped by design</td></tr>
+</table>
+<p style="margin:0 0 2mm"><b>Builds 1–6 failures:</b> 1–2 Groovy syntax; 3 <code>node: command not found</code> + <code>release version 25 not supported</code>; 4 Groovy/CPS error; 5 early command exit 1; 6 wrong Cypress spec path ("No spec files were found").</p>
+
+<h2>Definitions in one line each</h2>
+<div class="cols">
+<ul>
+  <li><b>Testing:</b> comparing actual behaviour with expected behaviour.</li>
+  <li><b>Defect:</b> flaw in the product that can cause a failure.</li>
+  <li><b>POM:</b> one class per page for locators + actions.</li>
+  <li><b>Explicit wait:</b> wait for a condition with a timeout (30 s here).</li>
+  <li><b>Assertion:</b> a must-be-true check; false = test fail.</li>
+  <li><b>CI:</b> build + test every change automatically.</li>
+  <li><b>Pipeline:</b> ordered stages that build, test, report.</li>
+  <li><b>Jenkinsfile:</b> Groovy file holding the pipeline.</li>
+  <li><b>Artifact:</b> file kept with a build.</li>
+  <li><b>Load test:</b> behaviour under expected concurrent users.</li>
+  <li><b>Throughput:</b> requests per second.</li>
+  <li><b>90th percentile:</b> 90 % of samples were faster than this.</li>
+</ul>
+</div>
+
+<h2>Likely questions and one-line answers</h2>
+<table>
+  <tr><th>Question</th><th>Answer</th></tr>
+  <tr><td>Why Selenium?</td><td>Real browser, free, Java, multi-browser, integrates with Maven/TestNG/Jenkins.</td></tr>
+  <tr><td>Why Jenkins?</td><td>Runs the same steps without a human and keeps evidence per build.</td></tr>
+  <tr><td>Does 100 % pass rate mean bug-free?</td><td>No — 4 defects are still open; it only covers the written scenarios.</td></tr>
+  <tr><td>What if a test fails?</td><td>Assertion throws → screenshot before teardown → Extent FAIL → Maven non-zero → stage fails → post still publishes.</td></tr>
+  <tr><td>Hardest problem?</td><td>Jenkins could not find Node or the right JDK; fixed with <code>JAVA_HOME</code> + nvm <code>PATH</code>.</td></tr>
+  <tr><td>Biggest limitation?</td><td>No git commit (inline script, no SCM checkout); JMeter not run in CI; single browser.</td></tr>
+</table>
+
+<div class="box" style="margin-top:2mm">
+<b>Say this at the end:</b> "Build 7 is green and four defects are still open. Both are true, and that difference is why
+testing needs human judgement as well as automation."
+</div>
+
+</body>
+</html>
